@@ -200,7 +200,7 @@ else
 	{
 		case 'search_username':
 			$username = ( isset($_GET['username']) ) ? $_GET['username'] : $_POST['username'];
-			$regex = ( @$_POST['search_username_regex'] ) ? true : ( @$_GET['regex'] ) ? true : false;
+			$regex = !empty($_POST['search_username_regex']) || !empty($_GET['regex']);
 
 			if(!$username)
 			{
@@ -210,7 +210,7 @@ else
 			break;
 		case 'search_email':
 			$email = ( isset($_GET['email']) ) ? $_GET['email'] : $_POST['email'];
-			$regex = ( @$_POST['search_email_regex'] ) ? true : ( @$_GET['regex'] ) ? true : false;
+			$regex = !empty($_POST['search_email_regex']) || !empty($_GET['regex']);
 
 			if(!$email)
 			{
@@ -256,7 +256,7 @@ else
 		case 'search_userfield':
 			$userfield_type = ( isset($_POST['userfield_type'] ) ) ? $_POST['userfield_type'] : $_GET['userfield_type'];
 			$userfield_value = ( isset($_POST['userfield_value'] ) ) ? $_POST['userfield_value'] : $_GET['userfield_value'];
-			$regex = ( @$_POST['search_userfield_regex'] ) ? true : ( @$_GET['regex'] ) ? true : false;
+			$regex = !empty($_POST['search_userfield_regex']) || !empty($_GET['regex']);
 
 			if(!$userfield_type || !$userfield_value)
 			{

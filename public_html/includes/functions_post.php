@@ -104,7 +104,7 @@ function prepare_post(&$mode, &$post_data, &$bbcode_on, &$smilies_on, &$error_ms
 		if(!empty($poll_options))
 		{
 			$temp_option_text = array();
-			while(list($option_id, $option_text) = @each($poll_options))
+			foreach ($poll_options as $option_id => $option_text)
 			{
 				$option_text = trim($option_text);
 				if (!empty($option_text))
@@ -287,10 +287,8 @@ function submit_post($mode, &$post_data, &$message, &$meta, &$forum_id, &$topic_
 			$poll_id = $db->sql_nextid();
 		}
 
-		@reset($poll_options);
-
 		$poll_option_id = 1;
-		while (list($option_id, $option_text) = each($poll_options))
+		foreach ($poll_options as $option_id => $option_text)
 		{
 			if (!empty($option_text))
 			{
@@ -566,8 +564,7 @@ function user_notification($mode, &$post_data, &$topic_title, &$forum_id, &$topi
 
 					$topic_title = (count($orig_word)) ? preg_replace($orig_word, $replacement_word, unprepare_message($topic_title)) : unprepare_message($topic_title);
 
-					@reset($bcc_list_ary);
-					while (list($user_lang, $bcc_list) = each($bcc_list_ary))
+					foreach ($bcc_list_ary as $user_lang => $bcc_list)
 					{
 						$emailer->use_template('topic_notify', $user_lang);
 
@@ -688,7 +685,7 @@ function generate_smilies($mode)
 			$row = 0;
 			$col = 0;
 
-			while (list($smile_url, $data) = @each($rowset))
+			foreach ($rowset as $smile_url => $data)
 			{
 				if (!$col)
 				{

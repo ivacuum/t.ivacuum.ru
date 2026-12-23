@@ -261,7 +261,7 @@ if ( $mode == 'edit' || $mode == 'save' && ( isset($_POST['username']) || isset(
 
 			if( $user_avatar_loc != "" )
 			{
-				if( file_exists(@phpbb_realpath($user_avatar_loc)) && ereg(".jpg$|.gif$|.png$", $user_avatar_name) )
+				if( file_exists(@phpbb_realpath($user_avatar_loc)) && preg_match('/\.(jpg|gif|png)$/D', $user_avatar_name) )
 				{
 					if( $user_avatar_size <= $bb_cfg['avatar_filesize'] && $user_avatar_size > 0)
 					{
@@ -707,12 +707,11 @@ if ( $mode == 'edit' || $mode == 'save' && ( isset($_POST['username']) || isset(
 			}
 			else
 			{
-				list($category, ) = each($avatar_images);
+				$category = key($avatar_images);
 			}
-			@reset($avatar_images);
 
 			$s_categories = "";
-			while( list($key) = each($avatar_images) )
+			foreach( array_keys($avatar_images) as $key )
 			{
 				$selected = ( $key == $category ) ? "selected=\"selected\"" : "";
 				if( count($avatar_images[$key]) )

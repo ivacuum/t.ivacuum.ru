@@ -128,8 +128,7 @@ class emailer
 		$this->msg = preg_replace('#\{([a-z0-9\-_]*?)\}#is', "' . $\\1 . '", $this->msg);
 
 		// Set vars
-		reset ($this->vars);
-		while (list($key, $val) = each($this->vars))
+		foreach ($this->vars as $key => $val)
 		{
 			$$key = $val;
 		}
@@ -137,8 +136,7 @@ class emailer
 		eval("\$this->msg = '$this->msg';");
 
 		// Clear vars
-		reset ($this->vars);
-		while (list($key, $val) = each($this->vars))
+		foreach ($this->vars as $key => $val)
 		{
 			unset($$key);
 		}
@@ -174,8 +172,8 @@ class emailer
 
 		$to = @$this->addresses['to'];
 
-		$cc = (@count($this->addresses['cc'])) ? implode(', ', $this->addresses['cc']) : '';
-		$bcc = (@count($this->addresses['bcc'])) ? implode(', ', $this->addresses['bcc']) : '';
+		$cc = (!empty($this->addresses['cc'])) ? implode(', ', $this->addresses['cc']) : '';
+		$bcc = (!empty($this->addresses['bcc'])) ? implode(', ', $this->addresses['bcc']) : '';
 
 		// Build header
 		// $this->extra_headers = (($this->reply_to != '') ? "Reply-to: $this->reply_to\n" : '') . (($this->from != '') ? "From: $this->from\n" : "From: " . $bb_cfg['board_email'] . "\n") . "Return-Path: " . $bb_cfg['board_email'] . "\nMessage-ID: <" . md5(uniqid(time())) . "@" . $bb_cfg['server_name'] . ">\nMIME-Version: 1.0\nContent-type: text/plain; charset=" . $this->encoding . "\nContent-transfer-encoding: 8bit\nDate: " . date('r', time()) . "\nX-Priority: 3\nX-MSMail-Priority: Normal\nX-Mailer: PHP\nX-MimeOLE: Produced By phpBB2\n" . $this->extra_headers . (($cc != '') ? "Cc: $cc\n" : '')  . (($bcc != '') ? "Bcc: $bcc\n" : '');

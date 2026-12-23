@@ -1878,6 +1878,20 @@ function obtain_word_list(&$orig_word, &$replacement_word)
 	return true;
 }
 
+//
+// Censor words in the text between HTML tags, leaving the tags themselves untouched
+//
+function censor_html($html, $orig_word, $replacement_word)
+{
+	$html = preg_replace_callback(
+		'#(?<=>)[^<>]++(?=<)#',
+		fn($match) => preg_replace($orig_word, $replacement_word, $match[0]),
+		'>' . $html . '<'
+	);
+
+	return substr($html, 1, -1);
+}
+
 function smiley_sort ($a, $b)
 {
 	if (strlen($a['code']) == strlen($b['code']))

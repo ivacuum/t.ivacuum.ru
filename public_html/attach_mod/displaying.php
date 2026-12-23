@@ -185,7 +185,7 @@ function display_attachments($post_id)
 {
 	global $template, $upload_dir, $userdata, $allowed_extensions, $display_categories, $download_modes, $db, $lang, $attachments, $upload_icons, $attach_config;
 
-	$num_attachments = @sizeof($attachments['_' . $post_id]);
+	$num_attachments = sizeof($attachments['_' . $post_id] ?? array());
 
 	if ($num_attachments == 0)
 	{

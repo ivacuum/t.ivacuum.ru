@@ -189,13 +189,13 @@ if ($search_imagick)
 {
 	$imagick = '';
 
-	if (eregi('convert', $imagick))
+	if (stripos($imagick, 'convert') !== false)
 	{
 		return true;
 	}
 	else if ($imagick != 'none')
 	{
-		if (!eregi('WIN', PHP_OS))
+		if (PHP_OS_FAMILY !== 'Windows')
 		{
 			$retval = @exec('whereis convert');
 			$paths = explode(' ', $retval);
@@ -213,7 +213,7 @@ if ($search_imagick)
 				}
 			}
 		}
-		else if (eregi('WIN', PHP_OS))
+		else
 		{
 			$path = 'c:/imagemagick/convert.exe';
 
