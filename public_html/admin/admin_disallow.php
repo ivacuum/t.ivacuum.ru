@@ -28,7 +28,7 @@ if( isset($_POST['add_name']) )
 	else
 	{
 		$sql = "INSERT INTO bb_disallow (disallow_username)
-			VALUES('" . str_replace("\'", "''", $disallowed_user) . "')";
+			VALUES('" . $db->escape($disallowed_user) . "')";
 		$result = $db->sql_query( $sql );
 		if ( !$result )
 		{
@@ -80,7 +80,7 @@ $disallow_select = '<select name="disallowed_id">';
 
 if( empty($disallowed) )
 {
-	$disallow_select .= '<option value="">' . $lang['no_disallowed'] . '</option>';
+	$disallow_select .= '<option value="">' . $lang['No_disallowed'] . '</option>';
 }
 else
 {

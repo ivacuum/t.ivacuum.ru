@@ -150,7 +150,7 @@ if( $mode != "" )
 				}
 			}
 			$sql = "UPDATE bb_ranks
-				SET rank_title = '" . str_replace("\'", "''", $rank_title) . "', rank_special = $special_rank, rank_min = $min_posts, rank_image = '" . str_replace("\'", "''", $rank_image) . "'
+				SET rank_title = '" . $db->escape($rank_title) . "', rank_special = $special_rank, rank_min = $min_posts, rank_image = '" . $db->escape($rank_image) . "'
 				WHERE rank_id = $rank_id";
 
 			$message = $lang['Rank_updated'];
@@ -158,7 +158,7 @@ if( $mode != "" )
 		else
 		{
 			$sql = "INSERT INTO bb_ranks (rank_title, rank_special, rank_min, rank_image)
-				VALUES ('" . str_replace("\'", "''", $rank_title) . "', $special_rank, $min_posts, '" . str_replace("\'", "''", $rank_image) . "')";
+				VALUES ('" . $db->escape($rank_title) . "', $special_rank, $min_posts, '" . $db->escape($rank_image) . "')";
 
 			$message = $lang['Rank_added'];
 		}

@@ -6,8 +6,8 @@ require 'common.php';
 // Start session management
 $user->session_start();
 
-$mode = $app['request']->variable('mode', '');
-$sid  = $app['request']->variable('sid', '');
+$mode = request_var('mode', '');
+$sid  = request_var('sid', '');
 
 //
 // Set default email variables

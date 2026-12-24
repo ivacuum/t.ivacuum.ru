@@ -273,16 +273,6 @@ function xs_message($title, $message)
 	xs_exit();
 }
 
-// strip slashes for sql
-function xs_sql($sql, $strip = false)
-{
-	if($strip)
-	{
-		$sql = stripslashes($sql);
-	}
-	return str_replace('\\\'', '\'\'', addslashes($sql));
-}
-
 // clean template name
 function xs_tpl_name($name)
 {

@@ -38,7 +38,7 @@ if ( $row = $db->sql_fetchrow($result) )
 			}
 		}
 
-		$sql_update_pass = ( $row['user_newpasswd'] != '' ) ? ", user_password = '" . str_replace("\'", "''", $row['user_newpasswd']) . "', user_newpasswd = ''" : '';
+		$sql_update_pass = ( $row['user_newpasswd'] != '' ) ? ", user_password = '" . $db->escape($row['user_newpasswd']) . "', user_newpasswd = ''" : '';
 
 		$sql = "UPDATE bb_users
 			SET user_active = 1, user_actkey = ''" . $sql_update_pass . "

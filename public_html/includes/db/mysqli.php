@@ -58,6 +58,9 @@ class sql_db
         // Select database
         $this->selected_db = $this->select_db();
 
+        // Запросы форума рассчитаны на нестрогий режим: GROUP BY без агрегатов, вставка без обязательных полей
+        mysqli_query($this->link, "SET SESSION sql_mode = ''");
+
         // Set charset
         /*if ($this->cfg['charset'] && !$this->sql_query("SET NAMES {$this->cfg['charset']}"))
         {
@@ -115,8 +118,6 @@ class sql_db
      */
     function sql_query ($query, $type = DEFAULT_QUERY_TYPE)
     {
-        global $app;
-
         if (!is_object($this->link))
         {
             $this->init();
@@ -129,14 +130,11 @@ class sql_db
         $this->debug('start');
 
         $query_function = ($type === 'unbuffered') ? 'mysqli_unbuffered_query' : 'mysqli_query';
-        $start_time = microtime(true);
 
         if (!$this->result = $query_function($this->link, $query))
         {
             $this->log_error();
         }
-
-        $app['profiler']->log_query($query, $start_time);
 
         $this->debug('stop');
         $this->cur_query = null;
@@ -677,9 +675,9 @@ class sql_db
      */
     function expect_slow_query ($ignoring_time = 60, $new_priority = 10)
     {
-        global $app;
+        global $bb_cache;
 
-        if ($old_priority = $app['cache']->get('dont_log_slow_query'))
+        if ($old_priority = $bb_cache->get('dont_log_slow_query'))
         {
             if ($old_priority > $new_priority)
             {
@@ -688,7 +686,7 @@ class sql_db
         }
 
         @define('IN_FIRST_SLOW_QUERY', true);
-        $app['cache']->set('dont_log_slow_query', $new_priority, $ignoring_time);
+        $bb_cache->set('dont_log_slow_query', $new_priority, $ignoring_time);
     }
 
     /**

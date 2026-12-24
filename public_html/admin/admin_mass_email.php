@@ -9,6 +9,11 @@ if (!empty($setmodules))
 require './pagestart.php';
 // ACP Header - END
 
+if ($bb_cfg['emailer_disabled'])
+{
+	bb_die('Отправка писем отключена');
+}
+
 @set_time_limit(1200);
 
 $message = '';

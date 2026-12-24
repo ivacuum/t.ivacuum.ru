@@ -7,7 +7,16 @@ if (!empty($setmodules))
 	return;
 }
 
-function update_smilies () { $GLOBALS['datastore']->update('smile_replacements'); }
+function update_smilies ()
+{
+	$GLOBALS['datastore']->update('smile_replacements');
+
+	// После правки смайликов HTML сообщений в кэше устаревает
+	if( $_POST || $GLOBALS['mode'] == 'delete' )
+	{
+		$GLOBALS['bb_cache']->clean();
+	}
+}
 register_shutdown_function('update_smilies');
 
 require './pagestart.php';
@@ -35,9 +44,11 @@ $smilies_path = '/srv/www/vhosts/static.ivacuum.ru/i/tracker/smilies';
 $smilies_web_path = 'http://ivacuum.org/i/tracker/smilies';
 /* $smilies_path = SITE_DIR . $board_config['smilies_path']; */
 
+$smiley_images = $smiley_paks = array();
+
 $dir = @opendir($smilies_path);
 
-while($file = @readdir($dir))
+while( $dir && ($file = readdir($dir)) !== false )
 {
 	if( !@is_dir(phpbb_realpath($smilies_path . '/' . $file)) )
 	{
@@ -54,7 +65,10 @@ while($file = @readdir($dir))
 	}
 }
 
-@closedir($dir);
+if( $dir )
+{
+	closedir($dir);
+}
 
 //
 // Select main mode
@@ -109,7 +123,7 @@ if( isset($_GET['import_pack']) || isset($_POST['import_pack']) )
 
 		for( $i = 0; $i < count($fcontents); $i++ )
 		{
-			$smile_data = explode($delimeter, trim(addslashes($fcontents[$i])));
+			$smile_data = explode($delimeter, trim($fcontents[$i]));
 
 			for( $j = 2; $j < count($smile_data); $j++)
 			{
@@ -125,8 +139,8 @@ if( isset($_GET['import_pack']) || isset($_POST['import_pack']) )
 					if( !empty($replace_existing) )
 					{
 						$sql = "UPDATE bb_smilies
-							SET smile_url = '" . str_replace("\'", "''", $smile_data[0]) . "', emoticon = '" . str_replace("\'", "''", $smile_data[1]) . "'
-							WHERE code = '" . str_replace("\'", "''", $smile_data[$j]) . "'";
+							SET smile_url = '" . $db->escape($smile_data[0]) . "', emoticon = '" . $db->escape($smile_data[1]) . "'
+							WHERE code = '" . $db->escape($smile_data[$j]) . "'";
 					}
 					else
 					{
@@ -136,7 +150,7 @@ if( isset($_GET['import_pack']) || isset($_POST['import_pack']) )
 				else
 				{
 					$sql = "INSERT INTO bb_smilies (code, smile_url, emoticon)
-						VALUES('" . str_replace("\'", "''", $smile_data[$j]) . "', '" . str_replace("\'", "''", $smile_data[0]) . "', '" . str_replace("\'", "''", $smile_data[1]) . "')";
+						VALUES('" . $db->escape($smile_data[$j]) . "', '" . $db->escape($smile_data[0]) . "', '" . $db->escape($smile_data[1]) . "')";
 				}
 
 				if( $sql != '' )
@@ -161,7 +175,7 @@ if( isset($_GET['import_pack']) || isset($_POST['import_pack']) )
 		// Display the script to get the smile_pak cfg file...
 		//
 		$smile_paks_select = "<select name='smile_pak'><option value=''>" . $lang['Select_pak'] . "</option>";
-		foreach( $smiley_paks ?? array() as $value )
+		foreach( $smiley_paks as $value )
 		{
 			if ( !empty($value) )
 			{
@@ -251,7 +265,7 @@ else if( isset($_POST['add']) || isset($_GET['add']) )
 		"L_SMILEY_URL" => $lang['smiley_url'],
 		"L_SMILEY_EMOTION" => $lang['smiley_emot'],
 
-		"SMILEY_IMG" => $smilies_web_path . '/' . $smiley_images[0],
+		"SMILEY_IMG" => $smilies_web_path . '/' . ($smiley_images[0] ?? ''),
 
 		"S_SMILEY_ACTION" => append_sid("admin_smilies.php"),
 		"S_HIDDEN_FIELDS" => $s_hidden_fields,
@@ -302,13 +316,13 @@ else if ( $mode != "" )
 			}
 			$smile_data = $db->sql_fetchrow($result);
 
+			$smiley_edit_img = $smile_data['smile_url'];
 			$filename_list = "";
 			for( $i = 0; $i < count($smiley_images); $i++ )
 			{
 				if( $smiley_images[$i] == $smile_data['smile_url'] )
 				{
 					$smiley_selected = "selected=\"selected\"";
-					$smiley_edit_img = $smiley_images[$i];
 				}
 				else
 				{
@@ -374,7 +388,7 @@ else if ( $mode != "" )
 			// Proceed with updating the smiley table.
 			//
 			$sql = "UPDATE bb_smilies
-				SET code = '" . str_replace("\'", "''", $smile_code) . "', smile_url = '" . str_replace("\'", "''", $smile_url) . "', emoticon = '" . str_replace("\'", "''", $smile_emotion) . "'
+				SET code = '" . $db->escape($smile_code) . "', smile_url = '" . $db->escape($smile_url) . "', emoticon = '" . $db->escape($smile_emotion) . "'
 				WHERE smilies_id = $smile_id";
 			if( !($result = $db->sql_query($sql)) )
 			{
@@ -419,7 +433,7 @@ else if ( $mode != "" )
 			// Save the data to the smiley table.
 			//
 			$sql = "INSERT INTO bb_smilies (code, smile_url, emoticon)
-				VALUES ('" . str_replace("\'", "''", $smile_code) . "', '" . str_replace("\'", "''", $smile_url) . "', '" . str_replace("\'", "''", $smile_emotion) . "')";
+				VALUES ('" . $db->escape($smile_code) . "', '" . $db->escape($smile_url) . "', '" . $db->escape($smile_emotion) . "')";
 			$result = $db->sql_query($sql);
 			if( !$result )
 			{

@@ -180,10 +180,10 @@ if ($mode)
 			// Create a forum in the DB
 			//
 			$cat_id = intval($_POST[POST_CAT_URL]);
-			$forum_name = str_replace("\'", "''", trim($_POST['forumname']));
-			$forum_desc = str_replace("\'", "''", trim($_POST['forumdesc']));
+			$forum_name = $db->escape(trim($_POST['forumname']));
+			$forum_desc = $db->escape(trim($_POST['forumdesc']));
 			$forum_status = intval($_POST['forumstatus']);
-			$forum_icon = trim($_POST['forumicon']);
+			$forum_icon = $db->escape(trim($_POST['forumicon']));
 
 			$prune_enable = isset($_POST['prune_enable']);
 			$prune_days = ($prune_enable) ? intval($_POST['prune_days']) : 0;
@@ -249,10 +249,10 @@ if ($mode)
 			//
 			$cat_id = intval($_POST[POST_CAT_URL]);
 			$forum_id = intval($_POST[POST_FORUM_URL]);
-			$forum_name = str_replace("\'", "''", trim($_POST['forumname']));
-			$forum_desc = str_replace("\'", "''", trim($_POST['forumdesc']));
+			$forum_name = $db->escape(trim($_POST['forumname']));
+			$forum_desc = $db->escape(trim($_POST['forumdesc']));
 			$forum_status = intval($_POST['forumstatus']);
-			$forum_icon = trim($_POST['forumicon']);
+			$forum_icon = $db->escape(trim($_POST['forumicon']));
 
 			$prune_enable = isset($_POST['prune_enable']);
 			$prune_days = ($prune_enable) ? intval($_POST['prune_days']) : 0;
@@ -706,7 +706,7 @@ if ($mode)
 
 			$db->query("
 				UPDATE bb_categories SET
-					cat_order = cat_order + $move
+					cat_order = GREATEST(CAST(cat_order AS SIGNED) + $move, 0)
 				WHERE cat_id = $cat_id
 			");
 

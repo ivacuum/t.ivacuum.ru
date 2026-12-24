@@ -209,25 +209,16 @@ $(document).ready(function() {
   var display_chat     = 'block';
   var display_ratio    = 'block';
   var display_feedback = 'block';
-  var display_forecast = 'none';
-  var display_currency = 'none';
-  var display_afisha   = 'none';
 
   if( lsa ) {
     display_chat     = localStorage.getItem('chat') ? localStorage.getItem('chat') : display_chat;
     display_ratio    = localStorage.getItem('ratio') ? localStorage.getItem('ratio') : display_ratio;
     display_feedback = localStorage.getItem('feedback') ? localStorage.getItem('feedback') : display_feedback;
-    display_forecast = localStorage.getItem('forecast') ? localStorage.getItem('forecast') : display_forecast;
-    display_currency = localStorage.getItem('currency') ? localStorage.getItem('currency') : display_currency;
-    display_afisha   = localStorage.getItem('afisha') ? localStorage.getItem('afisha') : display_afisha;
   }
 
   $('#chat').css('display', display_chat);
   $('#ratio').css('display', display_ratio);
   $('#feedback').css('display', display_feedback);
-  $('#forecast').css('display', display_forecast);
-  $('#currency').css('display', display_currency);
-  $('#afisha').css('display', display_afisha);
 
   var top_releasers_loaded = false;
   var top_share_loaded = false;
@@ -285,33 +276,6 @@ $(document).ready(function() {
     if( lsa ) {
       display_feedback = ( display_feedback == 'block' ) ? 'none' : 'block';
       localStorage.setItem('feedback', display_feedback);
-    }
-  });
-
-  $('h3[rel="toggle_forecast"]').click(function() {
-    $('#forecast').slideToggle('slow');
-
-    if( lsa ) {
-      display_forecast = ( display_forecast == 'block' ) ? 'none' : 'block';
-      localStorage.setItem('forecast', display_forecast);
-    }
-  });
-
-  $('h3[rel="toggle_currency"]').click(function() {
-    $('#currency').slideToggle('slow');
-
-    if( lsa ) {
-      display_currency = ( display_currency == 'block' ) ? 'none' : 'block';
-      localStorage.setItem('currency', display_currency);
-    }
-  });
-
-  $('h3[rel="toggle_afisha"]').click(function() {
-    $('#afisha').slideToggle('slow');
-
-    if( lsa ) {
-      display_afisha = ( display_afisha == 'block' ) ? 'none' : 'block';
-      localStorage.setItem('afisha', display_afisha);
     }
   });
 

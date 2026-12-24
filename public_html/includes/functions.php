@@ -38,8 +38,6 @@ function verify_sid($request_type = 'p', $sid_key_name = 'sid', $die_on_error = 
 
 function get_tracks($type)
 {
-	static $pattern = '#^a:\d+:{[i:;\d]+}$#';
-
 	switch( $type )
 	{
 		case 'topic':
@@ -57,7 +55,7 @@ function get_tracks($type)
 			trigger_error(__FUNCTION__ .": invalid type '$type'", E_USER_ERROR);
 	}
 
-	$tracks = !empty($_COOKIE[$c_name]) ? @unserialize($_COOKIE[$c_name]) : false;
+	$tracks = !empty($_COOKIE[$c_name]) ? @unserialize($_COOKIE[$c_name], ['allowed_classes' => false]) : false;
 
 	return ($tracks) ? $tracks : array();
 }
@@ -121,8 +119,9 @@ function get_last_read($topic_id = 0, $forum_id = 0)
 {
 	global $tracking_topics, $tracking_forums, $user;
 
-	$t = isset($tracking_topics[$topic_id]) ? $tracking_topics[$topic_id] : 0;
-	$f = isset($tracking_forums[$forum_id]) ? $tracking_forums[$forum_id] : 0;
+	// у пустого форума нет последней темы, вместо ее номера приходит null
+	$t = $tracking_topics[(int) $topic_id] ?? 0;
+	$f = $tracking_forums[(int) $forum_id] ?? 0;
 
 	return max($t, $f, $user->data['user_lastvisit']);
 }
@@ -377,7 +376,7 @@ class datastore_redis extends datastore_common
             $this->prefix = $cfg['prefix'] . '_ds_';
         }
 
-        $this->redis = new \Predis\Client($cfg);
+        $this->redis = redis_client();
     }
 
     function store($title, $var, $ttl = 2592000)
@@ -1224,6 +1223,45 @@ function select_get_val($key, &$val, $options_ary, $default, $num = true)
 	}
 }
 
+/**
+* Параметр запроса, приведённый к типу значения по умолчанию
+*
+* Спецсимволы html в строках кодируются, для запросов к базе результат нужно экранировать.
+*/
+function request_var($name, $default)
+{
+	$value = $_REQUEST[$name] ?? $default;
+
+	if( is_array($value) )
+	{
+		return $default;
+	}
+
+	settype($value, gettype($default));
+
+	if( is_string($value) )
+	{
+		$value = str_replace(["\r\n", "\r", "\0"], ["\n", "\n", ''], $value);
+		$value = trim(htmlspecialchars($value, ENT_COMPAT));
+	}
+
+	return $value;
+}
+
+/**
+* Поиск в Sphinx по протоколу mysql, возвращает id найденного
+*/
+function sphinx_search($sql)
+{
+	global $bb_cfg;
+
+	$sphinx = mysqli_connect($bb_cfg['sphinx']['host'], '', '', '', (int) $bb_cfg['sphinx']['port'], $bb_cfg['sphinx']['socket']);
+	$rows = mysqli_fetch_all(mysqli_query($sphinx, $sql), MYSQLI_ASSOC);
+	mysqli_close($sphinx);
+
+	return array_column($rows, 'id');
+}
+
 function get_username($user_id)
 {
 	if( empty($user_id) )
@@ -1231,7 +1269,7 @@ function get_username($user_id)
 		return false;
 	}
 
-	$row = $GLOBALS['db']->fetch_row("SELECT username FROM bb_users WHERE user_id = $user_id LIMIT 1");
+	$row = $GLOBALS['db']->fetch_row("SELECT username FROM bb_users WHERE user_id = " . (int) $user_id . " LIMIT 1");
 
 	return $row['username'];
 }
@@ -1243,7 +1281,8 @@ function get_user_id($username)
 		return false;
 	}
 
-	$row = $GLOBALS['db']->fetch_row("SELECT user_id FROM bb_users WHERE username = '$username' LIMIT 1");
+	$db = $GLOBALS['db'];
+	$row = $db->fetch_row("SELECT user_id FROM bb_users WHERE username = '" . $db->escape($username) . "' LIMIT 1");
 
 	return $row['user_id'];
 }
@@ -1369,9 +1408,9 @@ function get_attachments_dir($cfg = null)
 
 function bb_get_config($table, $from_db = false, $update_cache = true)
 {
-	global $app, $db;
+	global $bb_cache, $db;
 
-	if( $from_db or !$cfg = $app['cache']->get("config_{$table}") )
+	if( $from_db or !$cfg = $bb_cache->get("config_{$table}") )
 	{
 		$cfg = array();
 
@@ -1382,7 +1421,7 @@ function bb_get_config($table, $from_db = false, $update_cache = true)
 
 		if( $update_cache )
 		{
-			$app['cache']->set("config_{$table}", $cfg);
+			$bb_cache->set("config_{$table}", $cfg, 3600);
 		}
 	}
 
@@ -1475,14 +1514,17 @@ function get_db_stat($mode)
 	return false;
 }
 
-// added at phpBB 2.0.11 to properly format the username
+/**
+* Приводит имя к виду, в котором оно хранится в bb_users
+*
+* Апострофы хранятся как есть, поэтому нужен ENT_COMPAT: с php 8.1 по умолчанию они кодируются.
+* Для запросов к базе результат нужно экранировать.
+*/
 function phpbb_clean_username($username)
 {
-	$username = mb_substr(htmlspecialchars(str_replace("\'", "'", trim($username))), 0, 25);
-	$username = phpbb_rtrim($username, "\\");
-	$username = str_replace("'", "\'", $username);
+	$username = mb_substr(htmlspecialchars(trim($username), ENT_COMPAT), 0, 25);
 
-	return $username;
+	return rtrim($username, '\\');
 }
 
 /**
@@ -1514,38 +1556,12 @@ function phpbb_ltrim($str, $charlist = false)
 	return $str;
 }
 
-// added at phpBB 2.0.12 to fix a bug in PHP 4.3.10 (only supporting charlist in php >= 4.1.0)
-function phpbb_rtrim($str, $charlist = false)
-{
-	if ($charlist === false)
-	{
-		return rtrim($str);
-	}
-
-	$php_version = explode('.', PHP_VERSION);
-
-	// php version < 4.1.0
-	if ((int) $php_version[0] < 4 || ((int) $php_version[0] == 4 && (int) $php_version[1] < 1))
-	{
-		while ($str[strlen($str)-1] == $charlist)
-		{
-			$str = substr($str, 0, strlen($str)-1);
-		}
-	}
-	else
-	{
-		$str = rtrim($str, $charlist);
-	}
-
-	return $str;
-}
-
 //
 // Get Userdata, $u can be username or user_id. If force_str is true, the username will be forced.
 //
 function get_userdata($u, $force_name = false, $allow_anon = false)
 {
-	global $app, $db;
+	global $bb_cache, $db;
 
 	if( !$u )
 	{
@@ -1554,7 +1570,7 @@ function get_userdata($u, $force_name = false, $allow_anon = false)
 
 	if( intval($u) == ANONYMOUS && $allow_anon )
 	{
-		if( $userdata = $app['cache']->get('anonymous_userdata') )
+		if( $userdata = $bb_cache->get('anonymous_userdata') )
 		{
 			return $userdata;
 		}
@@ -1567,7 +1583,7 @@ function get_userdata($u, $force_name = false, $allow_anon = false)
 	if( $force_name || !is_numeric($u) )
 	{
 		$name_search = true;
-		$where_sql = "WHERE username = '". phpbb_clean_username($u) ."'";
+		$where_sql = "WHERE username = '". $db->escape(phpbb_clean_username($u)) ."'";
 	}
 	else
 	{
@@ -1580,15 +1596,15 @@ function get_userdata($u, $force_name = false, $allow_anon = false)
 	{
 		if( !is_int($u) && !$name_search )
 		{
-			$where_sql = "WHERE username = '". phpbb_clean_username($u) ."'";
+			$where_sql = "WHERE username = '". $db->escape(phpbb_clean_username($u)) ."'";
 			$sql = "SELECT * FROM bb_users $where_sql $anon_sql LIMIT 1";
 			$userdata = $db->fetch_row($sql);
 		}
 	}
 
-	if( $userdata['user_id'] == ANONYMOUS )
+	if( $userdata && $userdata['user_id'] == ANONYMOUS )
 	{
-		$app['cache']->set('anonymous_userdata', $userdata);
+		$bb_cache->set('anonymous_userdata', $userdata, 3600);
 	}
 
 	return $userdata;
@@ -2314,12 +2330,12 @@ function get_topic_title ($topic_id)
 
 function forum_exists ($forum_id)
 {
-	return $GLOBALS['db']->fetch_row("SELECT forum_id FROM bb_forums WHERE forum_id = $forum_id LIMIT 1");
+	return $GLOBALS['db']->fetch_row("SELECT forum_id FROM bb_forums WHERE forum_id = " . (int) $forum_id . " LIMIT 1");
 }
 
 function cat_exists ($cat_id)
 {
-	return $GLOBALS['db']->fetch_row("SELECT cat_id FROM bb_categories WHERE cat_id = $cat_id LIMIT 1");
+	return $GLOBALS['db']->fetch_row("SELECT cat_id FROM bb_categories WHERE cat_id = " . (int) $cat_id . " LIMIT 1");
 }
 
 //

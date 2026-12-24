@@ -26,16 +26,16 @@ $html_entities_replace = array('&amp;', '&lt;', '&gt;', '&quot;');
 //
 // Parameters
 //
-$submit = $app['request']->variable('post', false);
-$submit_search = $app['request']->variable('usersubmit', false);
-$submit_msgdays = $app['request']->variable('submit_msgdays', false);
-$cancel = $app['request']->variable('cancel', false);
-$preview = $app['request']->variable('preview', false);
-$confirmed = $app['request']->variable('confirm', false);
-$delete = $app['request']->variable('delete', false);
-$delete_all = $app['request']->variable('deleteall', false);
-$save = $app['request']->variable('save', false);
-$mode = $app['request']->variable('mode', '');
+$submit = request_var('post', false);
+$submit_search = request_var('usersubmit', false);
+$submit_msgdays = request_var('submit_msgdays', false);
+$cancel = request_var('cancel', false);
+$preview = request_var('preview', false);
+$confirmed = request_var('confirm', false);
+$delete = request_var('delete', false);
+$delete_all = request_var('deleteall', false);
+$save = request_var('save', false);
+$mode = request_var('mode', '');
 
 $refresh = $preview || $submit_search;
 
@@ -970,7 +970,7 @@ else if ( $submit || $refresh || $mode != '' )
 		{
 			$to_username = phpbb_clean_username($_POST['username']);
 			// DelUsrKeepPM
-			$to_username_sql = str_replace("\'", "''", $to_username);
+			$to_username_sql = $db->escape($to_username);
 
 			$sql = "SELECT user_id, user_notify_pm, user_email, user_lang, user_active
 				FROM bb_users
@@ -1137,15 +1137,26 @@ else if ( $submit || $refresh || $mode != '' )
 				$server_protocol = ( $bb_cfg['cookie_secure'] ) ? 'https://' : 'http://';
 				$server_port = ( $bb_cfg['server_port'] <> 80 ) ? ':' . trim($bb_cfg['server_port']) . '/' : '/';
 
-				$app['mailer']->set_to($to_userdata['user_email'])->postpone('Новое личное сообщение', 'privmsg_notify.html');
-				$app['template']->assign([
-					'USERNAME'    => $to_username,
-					'NAME_FROM'   => $userdata['username'],
-					'MSG_SUBJECT' => $privmsg_subject,
-					'SITENAME'    => $bb_cfg['sitename'],
+				require SITE_DIR . 'includes/emailer.php';
+				$emailer = new emailer($bb_cfg['smtp_delivery']);
+
+				$emailer->from($bb_cfg['board_email']);
+				$emailer->replyto($bb_cfg['board_email']);
+
+				$emailer->use_template('privmsg_notify', $to_userdata['user_lang']);
+				$emailer->email_address($to_userdata['user_email']);
+				$emailer->set_subject($lang['Notification_subject']);
+
+				$emailer->assign_vars(array(
+					'USERNAME'  => $to_username,
+					'NAME_FROM' => $userdata['username'],
+					'SITENAME'  => $bb_cfg['sitename'],
+					'EMAIL_SIG' => ($bb_cfg['board_email_sig']) ? str_replace('<br />', "\n", "-- \n" . $bb_cfg['board_email_sig']) : '',
 
 					'U_INBOX' => $server_protocol . $server_name . $server_port . $script_name . '?folder=inbox&mode=read&p=' . $privmsg_sent_id,
-				]);
+				));
+				$emailer->send();
+				$emailer->reset();
 			}
 		}
 

@@ -208,10 +208,10 @@ if( $bb_cfg['t_last_added_num'] )
 		AND
 			tr.poster_id = u.user_id
 		ORDER BY
-			tr.reg_time DESC';
-	$app['db']->query_limit($sql, [], 20);
+			tr.reg_time DESC
+		LIMIT 20';
 
-	while ($row = $app['db']->fetchrow())
+	foreach ($db->fetch_rowset($sql) as $row)
 	{
 		$template->assign_block_vars('t_last_added', [
 			'LEECHERS'    => $row['leechers'],
@@ -231,7 +231,6 @@ if( $bb_cfg['t_last_added_num'] )
 		]);
 	}
 
-	$app['db']->freeresult();
 	$template->assign_vars(['LAST_ADDED_ON' => true]);
 }
 
@@ -327,12 +326,6 @@ if( $bb_cfg['show_latest_news'] )
 			'NEWS_IS_NEW'   => $news['topic_time'] > $lastvisit,
 		));
 	}
-
-	/*
-	foreach ($app['cache']->get('kupislona_posts') as $entry) {
-		$template->assign_block_vars('kupislona_posts', array_change_key_case($entry, CASE_UPPER));
-	}
-	*/
 }
 
 // Display page
@@ -360,55 +353,6 @@ $template->assign_vars(array(
 	'TOP_SHARE'     => ( $bb_cfg['t_top_share'] ) ? true : false,
 
 	'U_TOP_SPEED' => append_sid('top_speed.php'))
-);
-
-$forecast = $app['cache']->get('rss_forecast');
-
-if( !empty($forecast) )
-{
-	foreach( $forecast as $entry )
-	{
-		$template->assign_block_vars('forecast', array_change_key_case($entry, CASE_UPPER));
-	}
-}
-
-$currency = $app['cache']->get('rss_currency');
-
-if( !empty($currency) )
-{
-	$template->assign_vars(array(
-		'EURO'  => $currency['EUR']['value'],
-		'POUND' => $currency['GBP']['value'],
-		'USD'   => $currency['USD']['value'],
-	));
-}
-
-/**
-* Афиша "Синема Стар"
-*/
-$afisha = array();// $app['cache']->get('rss_cinemastar');
-
-if( !empty($afisha) )
-{
-	$template->assign_vars(array(
-		'AFISHA_DATE' => $afisha['date'])
-	);
-
-	foreach( $afisha['movies'] as $entry )
-	{
-		$template->assign_block_vars('afisha', array(
-			'FORMAT'   => $entry['format'],
-			'NEW'      => $entry['new'],
-			'SESSIONS' => implode(', ', $entry['sessions']),
-			'TITLE'    => $entry['title'],
-
-			'U_SEARCH' => 'tracker.php?nm=' . rawurlencode($entry['title']))
-		);
-	}
-}
-
-$template->assign_vars(array(
-	'AFISHA_AVAILABLE' => !empty($afisha))
 );
 
 print_page('index.tpl');

@@ -59,7 +59,7 @@ $bb_cfg['sphinx'] = array(
 $bb_cfg['tr_cache_type'] = $_ENV['CACHE_FOR_TRACKER']; // Available cache types: none, APC, memcached, sqlite
 
 // Forum Cache
-$bb_cfg['bb_cache_type'] = $_ENV['CACHE_FOR_FORUM']; // Available cache types: none, same_as_tracker, APC, memcached, sqlite
+$bb_cfg['bb_cache_type'] = $_ENV['CACHE_FOR_FORUM']; // Available cache types: none, memcached, redis
 
 // Session Cache
 $bb_cfg['session_cache_type'] = $_ENV['CACHE_FOR_SESSION']; // Available cache types: none, sqlite, filecache
@@ -230,7 +230,7 @@ $bb_cfg['last_visit_update_intrv'] = 3600;         // sec
 $bb_cfg['new_user_reg_disabled']   = false;        // Disable new user registrations
 
 // Email
-$bb_cfg['emailer_disabled']        = false;
+$bb_cfg['emailer_disabled']        = true;         // проект переведен в архивный режим
 
 $bb_cfg['topic_notify_enabled']    = true;
 $bb_cfg['pm_notify_enabled']       = true;
@@ -350,7 +350,7 @@ $bb_cfg['topic_moved_days_keep'] = 7;              // remove topic moved links a
 $bb_cfg['allowed_posts_per_page'] = array(15, 30, 50, 100);
 
 // Posts
-$bb_cfg['use_posts_cache']       = true;           // if you switch from ON to OFF, you need to TRUNCATE `bb_posts_html` table
+$bb_cfg['use_posts_cache']       = true;           // cache rendered posts, admin's "clear datastore" drops them
 $bb_cfg['posts_cache_days_keep'] = 7;
 
 // Search

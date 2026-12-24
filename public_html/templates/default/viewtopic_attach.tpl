@@ -180,6 +180,7 @@
 		<td colspan="3">&nbsp;
 		<!-- IF TOR_CONTROLS -->
 		<form method="POST" action="{TOR_ACTION}">
+			{SID_HIDDEN}
 			<input type="hidden" name="id" value="{postrow.attach.tor_not_reged.ATTACH_ID}" />
 
 			<select name="tor_action" id="tor-select-{postrow.attach.tor_not_reged.ATTACH_ID}" onchange="$('#tor-confirm-{postrow.attach.tor_not_reged.ATTACH_ID}').attr('checked', false); $('#tor-submit-{postrow.attach.tor_not_reged.ATTACH_ID}').attr('disabled', true)">
@@ -250,6 +251,7 @@
 		<!-- IF AUTH_MOD -->
 		<p class="pad_4">
 		<form method="POST" action="{TOR_STATUS}">
+			{SID_HIDDEN}
 			<input type="hidden" name="id" value="{postrow.attach.tor_reged.ATTACH_ID}" />
 			<select name="tor_status" id="tor-status-select-{postrow.attach.tor_reged.ATTACH_ID}" onchange="$('#tor-status-confirm-{postrow.attach.tor_reged.ATTACH_ID}').attr('checked', false); $('#tor-submit-{postrow.attach.tor_reged.ATTACH_ID}').attr('disabled', true)">
 				<option value="" selected="selected" class="select-action">&raquo; {L_TOR_STATUS_SELECT_ACTION}</option>
@@ -292,6 +294,7 @@
 		<td colspan="3">
 		<!-- IF TOR_CONTROLS -->
 		<form method="POST" action="{TOR_ACTION}">
+			{SID_HIDDEN}
 			<input type="hidden" name="id" value="{postrow.attach.tor_reged.ATTACH_ID}" />
 
 			<select name="tor_action" id="tor-select-{postrow.attach.tor_reged.ATTACH_ID}" onchange="$('#tor-confirm-{postrow.attach.tor_reged.ATTACH_ID}').attr('checked', false); $('#tor-submit-{postrow.attach.tor_reged.ATTACH_ID}').attr('disabled', true)">

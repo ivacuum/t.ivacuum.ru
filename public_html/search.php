@@ -284,7 +284,7 @@ $datastore->rm('cat_forums');
 // Restore previously found items list and search settings if we have valid $search_id
 if( $search_id )
 {
-	$row = $app['cache']->get(sprintf('search_%d_%s', SEARCH_TYPE_POST, $session_id));
+	$row = $bb_cache->get(sprintf('search_%d_%s', SEARCH_TYPE_POST, $session_id));
 
 	if( !$row || $row['search_id'] != $search_id )
 	{
@@ -355,7 +355,7 @@ if( !$items_found )
 	}
 
 	// Poster id (from requested name or id)
-	if( $var = $app['request']->variable($poster_id_key, 0) )
+	if( $var = request_var($poster_id_key, 0) )
 	{
 		$poster_id_val = $var;
 
@@ -366,9 +366,7 @@ if( !$items_found )
 	}
 	elseif( $var =& $_POST[$poster_name_key] )
 	{
-		$poster_name_sql = str_replace("\\'", "''", phpbb_clean_username($var));
-
-		if( !$poster_id_val = get_user_id($poster_name_sql) )
+		if( !$poster_id_val = get_user_id(phpbb_clean_username($var)) )
 		{
 			bb_die($lang['User_not_exist']);
 		}
@@ -768,9 +766,9 @@ redirect(basename(__FILE__));
 // ----------------------------------------------------------- //
 // Functions
 //
-function fetch_search_ids($sql, $search_type = SEARCH_TYPE_POST, $redirect_to_result = UA_IE)
+function fetch_search_ids($sql, $redirect_to_result = UA_IE)
 {
-	global $app, $db, $lang, $search_id, $session_id;
+	global $bb_cache, $db, $lang, $search_id, $session_id;
 	global $items_found, $per_page;
 
 	$items_found = array();
@@ -807,14 +805,8 @@ function fetch_search_ids($sql, $search_type = SEARCH_TYPE_POST, $redirect_to_re
 		{
 			$curr_set[$GLOBALS["{$name}_key"]] = $GLOBALS["{$name}_val"];
 		}
-		$search_settings = $db->escape(serialize($curr_set));
 
-		$columns =  'session_id,   search_type,   search_id,   search_time,    search_settings,    search_array';
-		$values = "'$session_id', $search_type, '$search_id', ". TIMENOW .", '$search_settings', '$search_array'";
-
-		// $db->query("REPLACE INTO bb_search_results ($columns) VALUES ($values)");
-
-		$app['cache']->set(sprintf('search_%d_%s', SEARCH_TYPE_POST, $session_id), array(
+		$bb_cache->set(sprintf('search_%d_%s', SEARCH_TYPE_POST, $session_id), array(
 			'search_id'       => $search_id,
 			'search_settings' => serialize($curr_set),
 			'search_array'    => $search_array
@@ -869,7 +861,7 @@ function username_search($search_match)
 		$sql = "
 			SELECT username
 			FROM bb_users
-			WHERE username LIKE '". str_replace("\'", "''", $username_search) . "'
+			WHERE username LIKE '". $db->escape($username_search) . "'
 				AND user_id <> ". ANONYMOUS ."
 			ORDER BY username
 			LIMIT 200

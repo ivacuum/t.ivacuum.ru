@@ -69,8 +69,7 @@ table.forumline { margin: 0 auto; }
 		<td><b>Clear Cache:</b></td>
 		<td>
 			<a href="{U_CLEAR_DATASTORE}">Datastore</a>,&nbsp;
-			<a href="{U_CLEAR_TPL_CACHE}">Templates</a>,&nbsp;
-			<a href="{U_UPDATE_NET_NEWS}">Net news</a>&nbsp;
+			<a href="{U_CLEAR_TPL_CACHE}">Templates</a>&nbsp;
 		</td>
 	</tr>
 		<td><b>Update:</b></td>

@@ -4,7 +4,7 @@ require 'common.php';
 
 $user->session_start();
 
-$q = $app['request']->variable('term', '');
+$q = request_var('term', '');
 $q_max_len = 60;
 
 if ($q == 'поиск...' || !$q || mb_strlen($q) < 2)
@@ -41,36 +41,18 @@ $excluded_forums_csv = $excluded_forums_csv ? " AND forum_id NOT IN ({$excluded_
 
 $query = false === strpos($q, ' ') && false === strpos($q, '*') ? $q . '*' : $q;
 
-$sql = 'SELECT id
+$sql = "SELECT id
 	FROM torrents
-	WHERE MATCH (?) :excluded
+	WHERE MATCH ('" . $db->escape($query) . "') $excluded_forums_csv
 	ORDER BY seeders DESC
 	LIMIT 0, 10
-	OPTION ranker = none';
-$app['sphinx']->query($sql, [$query, ':excluded' => $excluded_forums_csv]);
-
-while ($row = $app['sphinx']->fetchrow())
-{
-	$tor_list_ary[] = $row['id'];
-}
-
-$app['sphinx']->freeresult();
+	OPTION ranker = none";
+$tor_list_ary = sphinx_search($sql);
 
 if (empty($tor_list_ary))
 {
 	bb_exit(json_encode($suggestions));
 }
-
-$sql_ary = [
-	'user_id'        => $userdata['user_id'],
-	'search_query'   => $q,
-	'search_time'    => time(),
-	'search_results' => sizeof($tor_list_ary),
-	'search_suggest' => 1,
-];
-
-// $sql = 'INSERT INTO bb_search_queries ' . $app['db']->build_array('INSERT', $sql_ary);
-// $app['db']->query($sql);
 
 $sql = '
 	SELECT
@@ -84,10 +66,9 @@ $sql = '
 	LEFT JOIN
 		bb_forums f ON (f.forum_id = tor.forum_id)
 	WHERE
-		:topic_id';
-$app['db']->query($sql, [':topic_id' => $app['db']->in_set('tor.topic_id', $tor_list_ary)]);
+		tor.topic_id IN (' . get_id_csv($tor_list_ary) . ')';
 
-while ($row = $app['db']->fetchrow())
+foreach ($db->fetch_rowset($sql) as $row)
 {
 	$suggestions[] = [
 		'icon'  => $static_path . '/i/_/' . ($row['forum_icon'] ?: 'question_balloon') . '.png',
@@ -95,7 +76,5 @@ while ($row = $app['db']->fetchrow())
 		'link'  => '/viewtopic.php?t=' . $row['topic_id'],
 	];
 }
-
-$app['db']->freeresult();
 
 bb_exit(json_encode($suggestions));

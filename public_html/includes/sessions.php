@@ -369,7 +369,7 @@ class user_common
 
 		if ($username && $password)
 		{
-			$username_sql = str_replace("\\'", "''", $username);
+			$username_sql = $db->escape($username);
 			$password_sql = md5($password);
 
 			$sql = "
@@ -428,7 +428,7 @@ class user_common
 	*/
 	function get_sessiondata()
 	{
-		$sd_resv = !empty($_COOKIE[COOKIE_DATA]) ? @unserialize($_COOKIE[COOKIE_DATA]) : array();
+		$sd_resv = !empty($_COOKIE[COOKIE_DATA]) ? @unserialize($_COOKIE[COOKIE_DATA], ['allowed_classes' => false]) : array();
 
 		// autologin_id
 		if (!empty($sd_resv['uk']) && verify_id($sd_resv['uk'], LOGIN_KEY_LENGTH))

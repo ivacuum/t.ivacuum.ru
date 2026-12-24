@@ -6,7 +6,7 @@ require 'common.php';
 // Session start
 $user->session_start(array('req_login' => $bb_cfg['bt_tor_browse_only_reg']));
 
-$sort = $app['request']->variable('sort', '');
+$sort = request_var('sort', '');
 
 $sort_sql = $sort == 'download' ? 'speed_down DESC, speed_up DESC' : 'speed_up DESC, speed_down DESC';
 
@@ -26,12 +26,12 @@ $sql = '
 	GROUP BY
 		t.user_id
 	ORDER BY
-		:order_by';
-$app['db']->query_limit($sql, [':order_by' => $sort_sql], 50);
+		' . $sort_sql . '
+	LIMIT 50';
 
 $i = 1;
 
-while ($row = $app['db']->fetchrow())
+foreach ($db->fetch_rowset($sql) as $row)
 {
 	$username = $row['username'];
 
@@ -60,8 +60,6 @@ while ($row = $app['db']->fetchrow())
 
 	$i++;
 }
-
-$app['db']->freeresult();
 
 $template->assign_vars([
 	'SORT_BY' => $sort == 'download' ? 'dl' : 'up',

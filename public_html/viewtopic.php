@@ -768,6 +768,9 @@ if ( !$db->sql_query($sql) )
 
 $prev_post_time = $max_post_time = 0;
 
+// Готовый HTML всей страницы одним запросом к кэшу
+$posts_html = ($bb_cfg['use_posts_cache']) ? $bb_cache->get_many(array_map(fn($post) => "post_html_{$post['post_id']}", $postrow)) : array();
+
 //
 // Okay, let's do the loop, yeah come on baby let's do the loop
 // and it goes like this ...
@@ -871,7 +874,7 @@ for($i = 0; $i < $total_posts; $i++)
 	//
 	$post_subject = ( $postrow[$i]['post_subject'] != '' ) ? $postrow[$i]['post_subject'] : '';
 
-	$message = get_parsed_post($postrow[$i]);
+	$message = $posts_html["post_html_{$postrow[$i]['post_id']}"] ?? get_parsed_post($postrow[$i]);
 
 	$bbcode_uid = $postrow[$i]['bbcode_uid'];
 

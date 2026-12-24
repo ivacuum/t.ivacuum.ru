@@ -121,8 +121,8 @@ if( $mode != "" )
 
 		if ($flag_id)
 		{
-			$sql = "UPDATE 
-				SET flag_name = '" . str_replace("\'", "''", $flag_name) . "', flag_image = '" . str_replace("\'", "''", $flag_image) . "'
+			$sql = "UPDATE bb_flags
+				SET flag_name = '" . $db->escape($flag_name) . "', flag_image = '" . $db->escape($flag_image) . "'
 				WHERE flag_id = $flag_id";
 
 			$message = $lang['Flag_updated'];
@@ -130,7 +130,7 @@ if( $mode != "" )
 		else
 		{
 			$sql = "INSERT INTO bb_flags (flag_name, flag_image)
-				VALUES ('" . str_replace("\'", "''", $flag_name) . "', '" . str_replace("\'", "''", $flag_image) . "')";
+				VALUES ('" . $db->escape($flag_name) . "', '" . $db->escape($flag_image) . "')";
 
 			$message = $lang['Flag_added'];
 		}
@@ -204,7 +204,7 @@ if( $mode != "" )
 			// update the users who where using this flag
 			$sql = "UPDATE bb_users
 				SET user_from_flag = ''
-				WHERE user_from_flag = '$flag_image'";
+				WHERE user_from_flag = '" . $db->escape($flag_image) . "'";
 			if( !$result = $db->sql_query($sql) )
 			{
 				message_die(GENERAL_ERROR, $lang['No_update_flags'], "", __LINE__, __FILE__, $sql);

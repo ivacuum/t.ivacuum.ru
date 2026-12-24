@@ -313,7 +313,7 @@ $tor_list_sql = '';
 
 if( $search_id )
 {
-	$row = $app['cache']->get(sprintf('search_%d_%s', SEARCH_TYPE_TRACKER, $session_id));
+	$row = $bb_cache->get(sprintf('search_%d_%s', SEARCH_TYPE_TRACKER, $session_id));
 
 	if( !$row || $row['search_id'] != $search_id )
 	{
@@ -383,11 +383,6 @@ if( !$set_default )
 	{
 		$valid_forums = array_intersect(explode(',', $previous_settings[$forum_key]), $allowed_forums);
 		$forum_val = join(',', $valid_forums);
-
-		if( $previous_settings[$forum_key] != -1 )
-		{
-			$empty_request = false;
-		}
 	}
 
 	if( $forum_val && $forum_val != $search_all )
@@ -413,9 +408,7 @@ if( !$set_default )
 		{
 			if( $req_poster_name = phpbb_clean_username($_POST[$poster_name_key]) )
 			{
-				$poster_name_sql = str_replace("\\'", "''", $req_poster_name);
-
-				if( $poster_id = get_user_id($poster_name_sql) )
+				if( $poster_id = get_user_id($req_poster_name) )
 				{
 					$poster_id_val = $poster_id;
 					$poster_name_val = html_entity_decode($req_poster_name);
@@ -560,27 +553,8 @@ if ($allowed_forums)
 		$reg_time      = $time_opt[$time_val]['sql'];
 		$poster_id_sql = (int) $poster_id_val;
 
-		/**
-		* Если параметры не по умолчанию, то надо производить поисковый запрос
-		*/
-		if( $my_val || $seed_exist || $new_val || $order_val != $ord_posted || $sort_val != $sort_desc || $time_val != $search_all )
-		{
-			$empty_request = false;
-		}
-
-		/* Иначе берем кэшированный список 500 последних раздач */
-		if( $empty_request )
-		{
-			$tor_list_ary = $app['cache']->get('tracker_last');
-		}
-
 		if( empty($tor_list_ary) && $bb_cfg['sphinx']['enabled'] )
 		{
-			// require SITE_DIR . 'includes/db/sphinx.php';
-
-			// $sphinx = new db_sphinx();
-			// $sphinx->connect($bb_cfg['sphinx']['host'], $bb_cfg['sphinx']['port'], $bb_cfg['sphinx']['socket']);
-
 			if( $title_match_q != '' && false === strpos($title_match_q, ' ') && false === strpos($title_match_q, '*') )
 			{
 				$query = $title_match_q . '*';
@@ -637,22 +611,21 @@ if ($allowed_forums)
 			$sql .= ' LIMIT 0, ' . $tor_search_limit;
 			$sql .= ' OPTION ranker = none';
 
-			$app['sphinx']->query($sql);
+			// Список последних раздач зависит от прав и сохраненных настроек, поэтому у каждого запроса свой ключ
+			$cache_key = 'tracker_last_' . md5($sql);
 
-			while ($row = $app['sphinx']->fetchrow())
+			if( !$empty_request || !$tor_list_ary = $bb_cache->get($cache_key) )
 			{
-				$tor_list_ary[] = $row['id'];
-			}
+				$tor_list_ary = sphinx_search($sql);
 
-			$app['sphinx']->freeresult();
+				if( $empty_request )
+				{
+					$bb_cache->set($cache_key, $tor_list_ary, 300);
+				}
+			}
 
 			$tor_list_sql = join(',', $tor_list_ary);
 			$tor_count = sizeof($tor_list_ary);
-
-			if( $empty_request )
-			{
-				$app['cache']->set('tracker_last', $tor_list_ary, 300);
-			}
 
 			if( $title_match_q && $userdata['user_id'] != 2 )
 			{
@@ -743,17 +716,20 @@ if ($allowed_forums)
 			// LIMIT
 			$SQL['LIMIT'][] = $tor_search_limit;
 
-			foreach ($db->fetch_rowset($SQL) as $row)
+			$cache_key = 'tracker_last_' . md5(serialize($SQL));
+
+			if( !$empty_request || !$tor_list_ary = $bb_cache->get($cache_key) )
 			{
-				$tor_list_ary[] = $row['topic_id'];
+				$tor_list_ary = array_column($db->fetch_rowset($SQL), 'topic_id');
+
+				if( $empty_request )
+				{
+					$bb_cache->set($cache_key, $tor_list_ary, 300);
+				}
 			}
+
 			$tor_list_sql = join(',', $tor_list_ary);
 			$tor_count = sizeof($tor_list_ary);
-
-			if( $empty_request )
-			{
-				$app['cache']->set('tracker_last', $tor_list_ary, 300);
-			}
 
 			if( $title_match_q )
 			{
@@ -781,9 +757,8 @@ if ($allowed_forums)
 		if( $tor_count > $per_page && !$search_id )
 		{
 			$search_id = make_rand_str(SEARCH_ID_LENGTH);
-			$search_type = SEARCH_TYPE_TRACKER;
 
-			$app['cache']->set(sprintf('search_%d_%s', SEARCH_TYPE_TRACKER, $session_id), array(
+			$bb_cache->set(sprintf('search_%d_%s', SEARCH_TYPE_TRACKER, $session_id), array(
 				'search_id'       => $search_id,
 				'search_settings' => $curr_set_sph,
 				'search_array'    => $tor_list_sql

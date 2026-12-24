@@ -4,10 +4,10 @@ require 'common.php';
 
 $user->session_start(array('req_login' => true));
 
-$start		= abs($app['request']->variable('start', 0));
-$mode		= $app['request']->variable('mode', 'joined');
-$sort_order = ( $app['request']->variable('order', 'ASC') == 'ASC' ) ? 'ASC' : 'DESC';
-$username	= $app['request']->variable('username', '');
+$start		= abs(request_var('start', 0));
+$mode		= request_var('mode', 'joined');
+$sort_order = ( request_var('order', 'ASC') == 'ASC' ) ? 'ASC' : 'DESC';
+$username	= request_var('username', '');
 
 //
 // Auth check
@@ -125,7 +125,7 @@ $by_letter = 'all';
 $letters_range = 'a-zа-я';
 $select_letter = $letter_sql = '';
 
-$by_letter_req = isset($_REQUEST['letter']) ? strtolower(trim($_REQUEST['letter'])) : false;
+$by_letter_req = mb_strtolower(request_var('letter', ''));
 
 if ($by_letter_req)
 {
@@ -137,9 +137,9 @@ if ($by_letter_req)
 	else if ($by_letter_req === 'others')
 	{
 		$by_letter = 'others';
-		$letter_sql = "u.username REGEXP '^[!-@\\[-`].*$'";
+		$letter_sql = "u.username REGEXP '^[!-@\\\\[-`]'";
 	}
-	else if ($letter_req = preg_replace("#[^$letters_range]#", '', $by_letter_req[0]))
+	else if ($letter_req = preg_replace("#[^$letters_range]#u", '', mb_substr($by_letter_req, 0, 1)))
 	{
 		$by_letter = $db->escape($letter_req);
 		$letter_sql = "LOWER(u.username) LIKE '$by_letter%'";
@@ -149,13 +149,13 @@ if ($by_letter_req)
 // ENG
 for ($i=ord('A'), $cnt=ord('Z'); $i <= $cnt; $i++)
 {
-	$select_letter .= ($by_letter == chr($i)) ? '<b>'. chr($i) .'</b>&nbsp;' : '<a class="genmed" href="'. append_sid("memberlist.php?letter=". chr($i) ."&amp;mode=$mode&amp;order=$sort_order") .'">'. chr($i) .'</a>&nbsp;';
+	$select_letter .= ($by_letter == strtolower(chr($i))) ? '<b>'. chr($i) .'</b>&nbsp;' : '<a class="genmed" href="'. append_sid("memberlist.php?letter=". chr($i) ."&amp;mode=$mode&amp;order=$sort_order") .'">'. chr($i) .'</a>&nbsp;';
 }
 // RUS
 $select_letter .= ': ';
-for ($i=ord('А'), $cnt=ord('Я'); $i <= $cnt; $i++)
+foreach (mb_str_split('АБВГДЕЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ') as $letter)
 {
-	$select_letter .= ($by_letter == chr($i)) ? '<b>'. chr($i) .'</b>&nbsp;' : '<a class="genmed" href="'. append_sid("memberlist.php?letter=". chr($i) ."&amp;mode=$mode&amp;order=$sort_order") .'">'. chr($i) .'</a>&nbsp;';
+	$select_letter .= ($by_letter == mb_strtolower($letter)) ? '<b>'. $letter .'</b>&nbsp;' : '<a class="genmed" href="'. append_sid("memberlist.php?letter=". urlencode($letter) ."&amp;mode=$mode&amp;order=$sort_order") .'">'. $letter .'</a>&nbsp;';
 }
 
 $select_letter .= ':&nbsp;';
@@ -287,7 +287,7 @@ if ( $mode != 'topten' || $board_config['topics_per_page'] < 10 )
 	if ($total = $db->sql_fetchrow($result))
 	{
 		$total_members = $total['total'];
-		$pagination = generate_pagination("memberlist.php?mode=$mode&amp;order=$sort_order&amp;letter=$by_letter", $total_members, $board_config['topics_per_page'], $start). '&nbsp;';
+		$pagination = generate_pagination("memberlist.php?mode=$mode&amp;order=$sort_order&amp;letter=" . urlencode($by_letter), $total_members, $board_config['topics_per_page'], $start). '&nbsp;';
 	}
 	$db->sql_freeresult($result);
 }

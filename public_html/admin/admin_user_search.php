@@ -383,20 +383,20 @@ else
 			{
 				$total_sql .= "SELECT COUNT(user_id) AS total
 								FROM bb_users
-									WHERE REGEXP_LIKE(username, '".str_replace("\'", "''", $username)."')
+									WHERE REGEXP_LIKE(username, '".$db->escape($username)."')
 										AND user_id <> ".ANONYMOUS;
 
-				$select_sql .= "	WHERE REGEXP_LIKE(u.username, '".str_replace("\'", "''", $username)."')
+				$select_sql .= "	WHERE REGEXP_LIKE(u.username, '".$db->escape($username)."')
 										AND u.user_id <> ".ANONYMOUS;
 			}
 			else
 			{
 				$total_sql .= "SELECT COUNT(user_id) AS total
 								FROM bb_users
-									WHERE {$lower_b}username{$lower_e} $op '".str_replace("\'", "''", $username)."'
+									WHERE {$lower_b}username{$lower_e} $op '".$db->escape($username)."'
 										AND user_id <> ".ANONYMOUS;
 
-				$select_sql .= "	WHERE {$lower_b}u.username{$lower_e} $op '".str_replace("\'", "''", $username)."'
+				$select_sql .= "	WHERE {$lower_b}u.username{$lower_e} $op '".$db->escape($username)."'
 										AND u.user_id <> ".ANONYMOUS;
 			}
 			break;
@@ -432,20 +432,20 @@ else
 			{
 				$total_sql .= "SELECT COUNT(user_id) AS total
 								FROM bb_users
-									WHERE REGEXP_LIKE(user_email, '".str_replace("\'", "''", $email)."')
+									WHERE REGEXP_LIKE(user_email, '".$db->escape($email)."')
 										AND user_id <> ".ANONYMOUS;
 
-				$select_sql .= "	WHERE REGEXP_LIKE(u.user_email, '".str_replace("\'", "''", $email)."')
+				$select_sql .= "	WHERE REGEXP_LIKE(u.user_email, '".$db->escape($email)."')
 										AND u.user_id <> ".ANONYMOUS;
 			}
 			else
 			{
 				$total_sql .= "SELECT COUNT(user_id) AS total
 								FROM bb_users
-									WHERE {$lower_b}user_email{$lower_e} $op '".str_replace("\'", "''", $email)."'
+									WHERE {$lower_b}user_email{$lower_e} $op '".$db->escape($email)."'
 										AND user_id <> ".ANONYMOUS;
 
-				$select_sql .= "	WHERE {$lower_b}u.user_email{$lower_e} $op '".str_replace("\'", "''", $email)."'
+				$select_sql .= "	WHERE {$lower_b}u.user_email{$lower_e} $op '".$db->escape($email)."'
 										AND u.user_id <> ".ANONYMOUS;
 			}
 			break;
@@ -875,20 +875,20 @@ else
 			{
 				$total_sql .= "SELECT COUNT(user_id) AS total
 								FROM bb_users
-									WHERE REGEXP_LIKE($field, '".str_replace("\'", "''", $userfield_value)."')
+									WHERE REGEXP_LIKE($field, '".$db->escape($userfield_value)."')
 										AND user_id <> ".ANONYMOUS;
 
-				$select_sql .= "	WHERE REGEXP_LIKE(u.$field, '".str_replace("\'", "''", $userfield_value)."')
+				$select_sql .= "	WHERE REGEXP_LIKE(u.$field, '".$db->escape($userfield_value)."')
 										AND u.user_id <> ".ANONYMOUS;
 			}
 			else
 			{
 				$total_sql .= "SELECT COUNT(user_id) AS total
 								FROM bb_users
-									WHERE {$lower_b}$field{$lower_e} $op '".str_replace("\'", "''", $userfield_value)."'
+									WHERE {$lower_b}$field{$lower_e} $op '".$db->escape($userfield_value)."'
 										AND user_id <> ".ANONYMOUS;
 
-				$select_sql .= "	WHERE {$lower_b}u.$field{$lower_e} $op '".str_replace("\'", "''", $userfield_value)."'
+				$select_sql .= "	WHERE {$lower_b}u.$field{$lower_e} $op '".$db->escape($userfield_value)."'
 										AND u.user_id <> ".ANONYMOUS;
 			}
 
@@ -945,10 +945,10 @@ else
 
 			$total_sql .= "SELECT COUNT(user_id) AS total
 							FROM bb_users
-								WHERE user_lang = '".str_replace("\'", "''", $language_type)."'
+								WHERE user_lang = '".$db->escape($language_type)."'
 									AND user_id <> ".ANONYMOUS;
 
-			$select_sql .= "	WHERE u.user_lang = '".str_replace("\'", "''", $language_type)."'
+			$select_sql .= "	WHERE u.user_lang = '".$db->escape($language_type)."'
 									AND u.user_id <> ".ANONYMOUS;
 
 			break;

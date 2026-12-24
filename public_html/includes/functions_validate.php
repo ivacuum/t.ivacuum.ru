@@ -13,7 +13,7 @@ function validate_username($username)
 	$username = str_compact($username);
 	$username = phpbb_clean_username($username);
 
-	$sql = "SELECT username FROM bb_users WHERE username = '$username'";
+	$sql = "SELECT username FROM bb_users WHERE username = '" . $db->escape($username) . "'";
 
 	if ($row = $db->fetch_row($sql))
 	{
@@ -105,7 +105,7 @@ function validate_email($email)
 
 			$sql = "SELECT user_email
 				FROM bb_users
-				WHERE user_email = '" . str_replace("\'", "''", $email) . "'";
+				WHERE user_email = '" . $db->escape($email) . "'";
 			if (!($result = $db->sql_query($sql)))
 			{
 				message_die(GENERAL_ERROR, "Couldn't obtain user email information.", "", __LINE__, __FILE__, $sql);

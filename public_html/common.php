@@ -3,7 +3,6 @@
 if (PHP_SAPI == 'cli')
 {
 	/* Установка недостающих переменных для крона */
-	$_SERVER['DOCUMENT_ROOT'] = __DIR__;
 	$_SERVER['SERVER_NAME'] = 't.ivacuum.ru';
 }
 
@@ -12,10 +11,11 @@ require __DIR__ . '/../vendor/autoload.php';
 $dotenv = \Dotenv\Dotenv::createImmutable(__DIR__ . '/..');
 $dotenv->load();
 
-require __DIR__ . '/../fw.php';
-
+define('SITE_DIR', __DIR__ . '/');
 define('TIMESTART', microtime(true));
 define('TIMENOW', time());
+
+date_default_timezone_set('Europe/Moscow');
 
 $s_provider  = isset($_SERVER['HTTP_PROVIDER']) ? $_SERVER['HTTP_PROVIDER'] : 'internet';
 $static_path = 'https://ivacuum.org';
@@ -35,6 +35,23 @@ define('DL_STATUS_WILL',      4);
 define('ANONYMOUS', -1);
 
 require SITE_DIR . 'includes/cache.php';
+
+switch( $bb_cfg['bb_cache_type'] )
+{
+	case 'memcached':
+
+		$bb_cache = new cache_memcached($bb_cfg['memcached']);
+
+	break;
+	case 'redis':
+
+		$bb_cache = new cache_redis($bb_cfg['redis']);
+
+	break;
+	default:
+
+		$bb_cache = new cache_common();
+}
 
 function bb_log($msg, $file_name)
 {

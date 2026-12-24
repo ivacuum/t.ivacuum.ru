@@ -10,7 +10,7 @@ require LANG_DIR . 'lang_callseed.php';
 
 function topic_info($topic_id)
 {
-	global $db;
+	global $db, $lang;
 
 	$query = "  SELECT tor.poster_id, tor.forum_id, tor.attach_id, t.topic_title, f.forum_name
 				FROM bb_bt_torrents tor , bb_topics t, bb_forums f
@@ -19,6 +19,11 @@ function topic_info($topic_id)
 					AND f.forum_id = tor.forum_id
 				LIMIT 1";
 	$row = $db->fetch_row($query);
+
+	if (!$row)
+	{
+		bb_die($lang['Topic_post_not_exist']);
+	}
 
 	$t = array(
 		"topic_title"  => $row['topic_title'],
@@ -40,7 +45,7 @@ function send_pm($topic_id, $t_info, $to_user_id)
 	$rez_T = $db->sql_query($query);
 	if ($rez_T === false) $msg_error = "TIME";
 
-	$subj = sprintf ($lang['Callseed_subj'], $t_info['topic_title']);
+	$subj = $db->escape(sprintf ($lang['Callseed_subj'], $t_info['topic_title']));
 	$text = sprintf ($lang['Callseed_text'], $topic_id, $t_info['forum_title'], $t_info['topic_title'], $t_info['attach_id']);
 	$text = $db->escape($text);
 
@@ -66,7 +71,7 @@ function send_pm($topic_id, $t_info, $to_user_id)
 }
 
 $u_id = array();
-$topic_id = $app['request']->variable('t', 0);
+$topic_id = request_var('t', 0);
 $t_info = topic_info($topic_id);
 $cur_time = time();
 

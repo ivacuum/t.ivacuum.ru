@@ -97,14 +97,14 @@ if( $mode != "" )
 		if( $word_id )
 		{
 			$sql = "UPDATE bb_words
-				SET word = '" . str_replace("\'", "''", $word) . "', replacement = '" . str_replace("\'", "''", $replacement) . "'
+				SET word = '" . $db->escape($word) . "', replacement = '" . $db->escape($replacement) . "'
 				WHERE word_id = $word_id";
 			$message = $lang['Word_updated'];
 		}
 		else
 		{
 			$sql = "INSERT INTO bb_words (word, replacement)
-				VALUES ('" . str_replace("\'", "''", $word) . "', '" . str_replace("\'", "''", $replacement) . "')";
+				VALUES ('" . $db->escape($word) . "', '" . $db->escape($replacement) . "')";
 			$message = $lang['Word_added'];
 		}
 

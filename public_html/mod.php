@@ -29,7 +29,7 @@ foreach( $bb_cfg['allowed_posts_per_page'] as $tpp )
 }
 
 $start   = isset($_GET['start']) ? abs(intval($_GET['start'])) : '0';
-$status  = $app['request']->variable('st', 0);
+$status  = request_var('st', 0);
 $user_id = $userdata['user_id'];
 
 $where_status = 'AND tor.tor_status = ' . $status;
@@ -46,12 +46,41 @@ $trash_forums = $bb_cfg['archive_forum'] ? $bb_cfg['archive_forum'] : 0;
 $url = append_sid('mod.php?st=' . $status);
 
 // Основная ф-ция обновления статуса и типа раздачи
-if( isset($_POST['topic_id']) )
+if( $topic_ids = get_id_csv($_POST['topic_id'] ?? []) )
 {
-	// print implode(',', $_POST['topic_id']);
-	// exit;
-	$topic_ids = implode(',', $_POST['topic_id']);
-	$status    = $app['request']->variable('status', 0);
+	verify_sid();
+
+	$status = $_POST['status'] ?? '';
+
+	// Удаление доступно только администраторам, как и в шаблоне
+	if( in_array($status, ['delete', 'tor_delete'], true) && !IS_ADMIN )
+	{
+		bb_die($lang['Not_Authorised']);
+	}
+
+	// Модератору доступны темы только его форумов
+	if( !IS_ADMIN )
+	{
+		$sql = '
+			SELECT
+				t.topic_id
+			FROM
+				bb_topics t,
+				bb_auth_access_snap aa
+			WHERE
+				t.topic_id IN (' . $topic_ids . ')
+			AND
+				aa.forum_id = t.forum_id
+			AND
+				aa.user_id = ' . $user_id . '
+			AND
+				aa.forum_perm & ' . BF_AUTH_MOD;
+
+		if( !$topic_ids = get_id_csv(array_column($db->fetch_rowset($sql), 'topic_id')) )
+		{
+			bb_die($lang['Not_Authorised']);
+		}
+	}
 
 	switch( $status )
 	{
@@ -90,7 +119,7 @@ if( isset($_POST['topic_id']) )
 					topic_id IN (' . $topic_ids . ')';
 			$db->sql_query($sql);
 
-			$status_text = ($lock) ? $lang['Topics_Down_Sets'] : $lang['Topics_Down_Unsets'];
+			$status_text = ($set_download) ? $lang['Topics_Down_Sets'] : $lang['Topics_Down_Unsets'];
 			meta_refresh_tracker(2, $url);
 			message_die(GENERAL_MESSAGE, sprintf($lang['MODERATE_PANEL_TEXT'], $status_text, '<a class="gen" href="'. $url .'">', '</a>'));
 
@@ -99,7 +128,7 @@ if( isset($_POST['topic_id']) )
 
 			require_once SITE_DIR . 'includes/functions_admin.php';
 
-			topic_delete($topic_ids);
+			topic_delete($_POST['topic_id']);
 			meta_refresh_tracker(2, $url);
 			message_die(GENERAL_MESSAGE, sprintf($lang['MODERATE_PANEL_TEXT'], $lang['Topics_Removed'], '<a class="gen" href="'. $url .'">', '</a>'));
 
@@ -129,6 +158,8 @@ if( isset($_POST['topic_id']) )
 
 		break;
 		default:
+
+			$status = (int) $status;
 
 			$sql = '
 				UPDATE

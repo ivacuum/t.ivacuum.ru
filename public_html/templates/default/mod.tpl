@@ -119,6 +119,7 @@ $(document).ready(function() {
 </table>
 
 <form action="{U_ACTION}" method="post">
+{SID_HIDDEN}
 <table width="100%" class="forumline tablesorter">
 <col class="row1">
 <col class="row1">

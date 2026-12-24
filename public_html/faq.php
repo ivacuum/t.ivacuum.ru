@@ -7,7 +7,7 @@ $user->session_start();
 
 // Set vars to prevent naughtiness
 $faq = array();
-$mode = $app['request']->variable('mode', '');
+$mode = request_var('mode', '');
 //
 // Load the appropriate faq file
 //

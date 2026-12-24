@@ -66,7 +66,7 @@ $db_fields_bool = array(
 );
 
 // Get config
-$cfg = bb_get_config('bb_config', true, false);
+$cfg = bb_get_config('bb_config');
 
 // Submit new config
 if ($submit && $confirm)

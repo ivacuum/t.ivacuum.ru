@@ -198,5 +198,9 @@ $online['cnt'] = $online_short['cnt'] = <<<HTML
 ]
 HTML;
 
-$app['cache']->set('online', $online, 60);
-$app['cache']->set('online_short', $online_short, 60);
+// Список с пометкой "просматривают этот форум" не должен попасть к остальным
+if( !isset($_REQUEST['f']) )
+{
+	$bb_cache->set('online', $online, 60);
+	$bb_cache->set('online_short', $online_short, 60);
+}

@@ -154,7 +154,7 @@ if (
 	$user_timezone = ( isset($_POST['timezone']) ) ? str_replace(',', '.', doubleval($_POST['timezone'])) : $bb_cfg['board_timezone'];
 
 // FLAGHACK-start
-	$user_flag = (@$_POST['user_flag'] && $_POST['user_flag'] != 'blank.gif') ? $_POST['user_flag'] : '';
+	$user_flag = (preg_match('/^[\w\-]+\.(gif|jpg|png)$/iD', $_POST['user_flag'] ?? '') && $_POST['user_flag'] != 'blank.gif') ? $_POST['user_flag'] : '';
 // FLAGHACK-end
 
 	// dateformat
@@ -441,7 +441,7 @@ if ( isset($_POST['submit']) )
 
 			if (!$error)
 			{
-				$username_sql = "username = '" . str_replace("\'", "''", $username) . "', ";
+				$username_sql = "username = '" . $db->escape($username) . "', ";
 			}
 		}
 	}
@@ -548,18 +548,18 @@ if ( isset($_POST['submit']) )
 			$sql = "UPDATE bb_users
 				SET " . $username_sql . $passwd_sql . "
 					user_opt = $user_opt,
-					user_email = '" . str_replace("\'", "''", $email) ."',
-					user_icq = '" . str_replace("\'", "''", $icq) . "',
-					user_website = '" . str_replace("\'", "''", $website) . "',
-					user_occ = '" . str_replace("\'", "''", $occupation) . "',
-					user_from = '" . str_replace("\'", "''", $location) . "',
-					user_from_flag = '$user_flag',
-					user_interests = '" . str_replace("\'", "''", $interests) . "',
-					user_sig = '" . str_replace("\'", "''", $signature) . "',
+					user_email = '" . $db->escape($email) ."',
+					user_icq = '" . $db->escape($icq) . "',
+					user_website = '" . $db->escape($website) . "',
+					user_occ = '" . $db->escape($occupation) . "',
+					user_from = '" . $db->escape($location) . "',
+					user_from_flag = '" . $db->escape($user_flag) . "',
+					user_interests = '" . $db->escape($interests) . "',
+					user_sig = '" . $db->escape($signature) . "',
 					user_sig_bbcode_uid = '$signature_bbcode_uid',
-					user_aim = '" . str_replace("\'", "''", str_replace(' ', '+', $aim)) . "',
-					user_yim = '" . str_replace("\'", "''", $yim) . "',
-					user_msnm = '" . str_replace("\'", "''", $msn) . "',
+					user_aim = '" . $db->escape(str_replace(' ', '+', $aim)) . "',
+					user_yim = '" . $db->escape($yim) . "',
+					user_msnm = '" . $db->escape($msn) . "',
 					user_rank = $user_rank,
 
 					user_allow_viewonline = $allowviewonline,
@@ -567,10 +567,10 @@ if ( isset($_POST['submit']) )
 					user_notify_pm = $notifypm,
 
 					user_timezone = '$user_timezone',
-					user_dateformat = '" . str_replace("\'", "''", $user_dateformat) . "',
-					user_lang = '" . str_replace("\'", "''", $user_lang) . "',
+					user_dateformat = '" . $db->escape($user_dateformat) . "',
+					user_lang = '" . $db->escape($user_lang) . "',
 					user_active = $user_active,
-					user_actkey = '" . str_replace("\'", "''", $user_actkey) . "'" . $avatar_sql . "
+					user_actkey = '" . $db->escape($user_actkey) . "'" . $avatar_sql . "
 				WHERE user_id = $user_id";
 			if ( !($result = $db->sql_query($sql)) )
 			{
@@ -685,9 +685,9 @@ if ( isset($_POST['submit']) )
 				$sql_ary['user_active'] = 1;
 			}
 
-			$sql = 'INSERT INTO bb_users ' . $app['db']->build_array('INSERT', $sql_ary);
-			$app['db']->query($sql);
-			$user_id = $app['db']->insert_id();
+			$sql = 'INSERT INTO bb_users ' . $db->build_array('INSERT', $sql_ary);
+			$db->query($sql);
+			$user_id = $db->sql_nextid();
 
 			require SITE_DIR . 'includes/functions_torrent.php';
 			generate_passkey($user_id, 1);

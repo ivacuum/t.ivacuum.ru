@@ -428,9 +428,6 @@ body { background: #E3E3E3; min-width: 10px; }
 
 <!-- IF SHOW_SIDEBAR1 -->
 	<!--sidebar1-->
-<script type="text/javascript">
-var display_forecast = 'none';
-</script>
 	<td id="sidebar1">
 	<div id="sidebar1-wrap">
 
@@ -460,56 +457,6 @@ var display_forecast = 'none';
 	<img src="{STATIC_PATH}/i/_/bug.png" alt="" style="vertical-align: text-top;"> <a href="mailto:bugs@t.ivacuum.ru" title="Написать письмо"><b>Сообщить об ошибке</b></a>
 </div>
 -->
-
-<h3 rel="toggle_forecast" style="cursor: pointer;">Прогноз погоды</h3>
-<div id="forecast" style="display: none;">
-<!-- BEGIN forecast -->
-<p><span class="med">
-	<b>{forecast.DAY} {forecast.MONTH}, {forecast.TOD}</b><br>
-	<img src="{STATIC_PATH}/i/_/{forecast.ICON}.png" alt="" title="{forecast.CLOUDINESS}, {forecast.PRECIPITATION}" style="vertical-align: text-top;"> <span style="background-color: #{forecast.TCOLOR};">{forecast.TMIN}..{forecast.TMAX}&deg;</span><br>
-	<img src="{STATIC_PATH}/i/_/arrow_{forecast.WINDDEG}_medium.png" alt="" title="{forecast.WINDDIR}" style="vertical-align: text-top;"> {forecast.WIND} м/с, влажность {forecast.WET}%
-</span></p>
-<!-- IF forecast.S_ROW_COUNT ne ( forecast.S_NUM_ROWS - 1 ) --><hr class="dashed" style="width: 80%;"><!-- ENDIF -->
-<!-- END forecast -->
-</div>
-
-<h3 rel="toggle_currency" style="cursor: pointer;">Курс валют</h3>
-<div id="currency" style="display: none;">
-<p><span class="med">
-	<img src="{STATIC_PATH}/i/_/currency.png" alt="" title="Доллар США" style="vertical-align: text-top;"> {USD} руб.<br>
-	<img src="{STATIC_PATH}/i/_/currency_euro.png" alt="" title="Евро" style="vertical-align: text-top;"> {EURO} руб.<br>
-	<img src="{STATIC_PATH}/i/_/currency_pound.png" alt="" title="Фунт стерлингов" style="vertical-align: text-top;"> {POUND} руб.
-</span></p>
-</div>
-
-<h3 rel="toggle_afisha" style="cursor: pointer;">Афиша кинотеатров</h3>
-<div class="med" id="afisha" style="display: none;">
-<!-- IF AFISHA_AVAILABLE -->
-<!-- BEGIN afisha -->
-<p>
-	<!-- IF afisha.FORMAT eq 1 -->
-	<img src="{STATIC_PATH}/i/_/spectacle_3d.png" alt="" title="В формате 3D" style="vertical-align: text-top;"> [3D]
-	<!-- ELSE -->
-	<img src="{STATIC_PATH}/i/_/spectacle_sunglass.png" alt="" style="vertical-align: text-top;">
-	<!-- ENDIF -->
-	<a href="{afisha.U_SEARCH}"><b>{afisha.TITLE}</b></a><br>
-	<img src="{STATIC_PATH}/i/_/clock_select.png" alt="" title="Сеансы" style="vertical-align: text-top;"> {afisha.SESSIONS}<br>
-</p>
-<hr class="dashed" style="width: 98%;">
-<!-- END afisha -->
-<p><b>Расписание актуально:</b></p>
-<p><img src="{STATIC_PATH}/i/_/calendar_select_week.png" alt="" style="vertical-align: text-top;"> {AFISHA_DATE}</p><br>
-<p><b>Бронирование билетов:</b></p>
-<p><img src="{STATIC_PATH}/i/_/telephone.png" alt="" style="vertical-align: text-top;"> 22-28-22, 74-90-70</p>
-<!-- ELSE -->
-<!-- <p>Афиша временно недоступна</p> -->
-<ul>
-	<li><a href="http://www.cinemastar.ru/cinemas/5/93/">Синема-стар</a></li>
-	<li><a href="http://www.cinemastar.ru/cinemas/5/92/">Синема-стар РИО</a></li>
-	<li><a href="http://arlekino40.ru/">Арлекино</a></li>
-</ul>
-<!-- ENDIF -->
-</div>
 
 <!-- IF LOGGED_IN -->
 <!-- IF TOP_RELEASERS -->

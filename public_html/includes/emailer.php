@@ -10,6 +10,7 @@ class emailer
 	var $msg, $subject, $extra_headers;
 	var $addresses, $reply_to, $from;
 	var $use_smtp;
+	var $vars, $encoding;
 
 	var $tpl_msg = array();
 
@@ -248,7 +249,7 @@ class emailer
 	//
 	// Attach files via MIME.
 	//
-	function attachFile($filename, $mimetype = "application/octet-stream", $szFromAddress, $szFilenameToDisplay)
+	function attachFile($filename, $mimetype, $szFromAddress, $szFilenameToDisplay)
 	{
 		global $lang;
 		$mime_boundary = "--==================_846811060==_";

@@ -13,7 +13,7 @@ if (!$userdata['session_logged_in'])
 	redirect(append_sid("login.php?redirect=/", true));
 }
 
-$sid = $app['request']->variable('sid', '');
+$sid = request_var('sid', '');
 $confirm = isset($_POST['confirm']);
 
 // Set received variables
@@ -53,7 +53,7 @@ if ($mode == 'userprofile')
 // check SID
 if ($sid == '' || $sid !== $userdata['session_id'])
 {
-//message_die(GENERAL_ERROR, 'Invalid_session');
+	message_die(GENERAL_ERROR, 'Invalid_session');
 }
 
 // Register torrent on tracker

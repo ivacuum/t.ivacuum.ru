@@ -13,7 +13,7 @@ $template->assign_vars(array(
 	'L_LAST_UPDATE' => $lang['Last_updated'])
 );
 
-$mode = $app['request']->variable('mode', '');
+$mode = request_var('mode', '');
 
 //
 // Get auth data

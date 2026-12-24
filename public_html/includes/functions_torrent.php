@@ -735,45 +735,17 @@ function get_registered_torrents ($id, $mode)
 
 	$field = ($mode == 'topic') ? 'topic_id' : 'post_id';
 
-	$sql = "SELECT topic_id
-		FROM bb_bt_torrents
-		WHERE $field = $id
-		LIMIT 1";
+	$rowset = $db->fetch_rowset("SELECT topic_id, info_hash FROM bb_bt_torrents WHERE $field = $id");
 
-	if (!$result = $db->sql_query($sql))
+	// запись без хэша не мешает зарегистрировать торрент заново
+	if( $mode == 'topic' && $rowset && $rowset[0]['info_hash'] == str_repeat(chr(0), 20) )
 	{
-		message_die(GENERAL_ERROR, 'Could not query torrent id', '', __LINE__, __FILE__, $sql);
-	}
+		$db->query("DELETE FROM bb_bt_torrents WHERE topic_id = $id");
 
-	if( $mode == 'topic' )
-	{
-		$sql = '
-			SELECT
-				info_hash
-			FROM
-				bb_bt_torrents
-			WHERE
-				topic_id = ' . $id;
-		$result = $db->sql_query($sql);
-		$row = $db->sql_fetchrow($result);
-		$db->sql_freeresult($result);
-
-		if( $row && $row['info_hash'] == str_pad('', 20, chr(0)) )
-		{
-			$sql = 'DELETE FROM bb_bt_torrents WHERE topic_id = ' . $id;
-			$db->sql_query($sql);
-			return false;
-		}
-	}
-
-	if ($rowset = @$db->sql_fetchrowset($result))
-	{
-		return $rowset;
-	}
-	else
-	{
 		return false;
 	}
+
+	return $rowset ?: false;
 }
 
 function exit_redirect ($message, $post_id, $forum_id)

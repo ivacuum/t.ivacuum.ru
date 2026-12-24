@@ -29,4 +29,4 @@ if( $online > $bb_cfg['maximum_visitors'] )
 	);
 }
 
-$app['cache']->delete('config_bb_config');
+$bb_cache->rm('config_bb_config');

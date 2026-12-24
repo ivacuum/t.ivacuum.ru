@@ -107,7 +107,7 @@ if ( $mode == 'edit' || $mode == 'save' && ( isset($_POST['username']) || isset(
 		$user_lang = ( $_POST['language'] != $bb_cfg['board_lang'] ) ? $_POST['language'] : '';
 		$user_timezone = ( isset($_POST['timezone']) ) ? str_replace(',', '.', doubleval($_POST['timezone'])) : $bb_cfg['board_timezone'];
 
-		$user_flag = (@$_POST['user_flag'] && $_POST['user_flag'] != 'blank.gif') ? $_POST['user_flag'] : '';
+		$user_flag = (preg_match('/^[\w\-]+\.(gif|jpg|png)$/iD', $_POST['user_flag'] ?? '') && $_POST['user_flag'] != 'blank.gif') ? $_POST['user_flag'] : '';
 
 		$user_template = ( @$_POST['template'] ) ? $_POST['template'] : @$bb_cfg['board_template'];
 		$user_dateformat = (!empty($_POST['dateformat']) && $_POST['dateformat'] != $bb_cfg['board_dateformat']) ? $_POST['dateformat'] : '';
@@ -173,7 +173,7 @@ if ( $mode == 'edit' || $mode == 'save' && ( isset($_POST['username']) || isset(
 					$error = TRUE;
 					$error_msg .= ( ( isset($error_msg) ) ? '<br />' : '' ) . $result['error_msg'];
 				}
-				else if ( mb_strtolower(str_replace("\\'", "''", $username)) == mb_strtolower($userdata['username']) )
+				else if ( mb_strtolower($username) == mb_strtolower($userdata['username']) )
 				{
 					$error = TRUE;
 					$error_msg .= ( ( isset($error_msg) ) ? '<br />' : '' ) . $lang['Username_taken'];
@@ -182,7 +182,7 @@ if ( $mode == 'edit' || $mode == 'save' && ( isset($_POST['username']) || isset(
 
 			if (!$error)
 			{
-				$username_sql = "username = '" . str_replace("\\'", "''", $username) . "', ";
+				$username_sql = "username = '" . $db->escape($username) . "', ";
 				$rename_user = $username; // Used for renaming usergroup
 			}
 		}
@@ -482,7 +482,7 @@ if ( $mode == 'edit' || $mode == 'save' && ( isset($_POST['username']) || isset(
 
 			if( preg_match("#^(http:\/\/[a-z0-9\-]+?\.([a-z0-9\-]+\.)*[a-z]+\/.*?\.(gif|jpg|png)$)#is", $user_avatar_remoteurl) )
 			{
-				$avatar_sql = ", user_avatar = '" . str_replace("\'", "''", $user_avatar_remoteurl) . "', user_avatar_type = " . USER_AVATAR_REMOTE;
+				$avatar_sql = ", user_avatar = '" . $db->escape($user_avatar_remoteurl) . "', user_avatar_type = " . USER_AVATAR_REMOTE;
 			}
 			else
 			{
@@ -492,7 +492,7 @@ if ( $mode == 'edit' || $mode == 'save' && ( isset($_POST['username']) || isset(
 		}
 		else if( $user_avatar_local != "" && $avatar_sql == "" && !$error )
 		{
-			$avatar_sql = ", user_avatar = '" . str_replace("\'", "''", phpbb_ltrim(basename($user_avatar_category), "'") . '/' . phpbb_ltrim(basename($user_avatar_local), "'")) . "', user_avatar_type = " . USER_AVATAR_GALLERY;
+			$avatar_sql = ", user_avatar = '" . $db->escape(phpbb_ltrim(basename($user_avatar_category), "'") . '/' . phpbb_ltrim(basename($user_avatar_local), "'")) . "', user_avatar_type = " . USER_AVATAR_GALLERY;
 		}
 
 		//
@@ -513,14 +513,14 @@ if ( $mode == 'edit' || $mode == 'save' && ( isset($_POST['username']) || isset(
 
 			$sql = "UPDATE bb_users
 				SET " . $username_sql . $passwd_sql . "
-					user_email = '" . str_replace("\'", "''", $email) . "',
-					user_icq = '" . str_replace("\'", "''", $icq) . "',
-					user_website = '" . str_replace("\'", "''", $website) . "',
-					user_occ = '" . str_replace("\'", "''", $occupation) . "',
-					user_from = '" . str_replace("\'", "''", $location) . "',
-					user_from_flag = '$user_flag',
-					user_interests = '" . str_replace("\'", "''", $interests) . "',
-					user_sig = '" . str_replace("\'", "''", $signature) . "',
+					user_email = '" . $db->escape($email) . "',
+					user_icq = '" . $db->escape($icq) . "',
+					user_website = '" . $db->escape($website) . "',
+					user_occ = '" . $db->escape($occupation) . "',
+					user_from = '" . $db->escape($location) . "',
+					user_from_flag = '" . $db->escape($user_flag) . "',
+					user_interests = '" . $db->escape($interests) . "',
+					user_sig = '" . $db->escape($signature) . "',
 
 					user_opt = $user_opt,
 
@@ -528,15 +528,15 @@ if ( $mode == 'edit' || $mode == 'save' && ( isset($_POST['username']) || isset(
 					user_notify = $notifyreply,
 					user_notify_pm = $notifypm,
 
-					user_aim = '" . str_replace("\'", "''", $aim) . "',
-					user_yim = '" . str_replace("\'", "''", $yim) . "',
-					user_msnm = '" . str_replace("\'", "''", $msn) . "',
+					user_aim = '" . $db->escape($aim) . "',
+					user_yim = '" . $db->escape($yim) . "',
+					user_msnm = '" . $db->escape($msn) . "',
 					user_sig_bbcode_uid = '$signature_bbcode_uid',
 					user_allowavatar = $user_allowavatar,
 					user_allow_pm = $user_allowpm,
-					user_lang = '" . str_replace("\'", "''", $user_lang) . "',
+					user_lang = '" . $db->escape($user_lang) . "',
 					user_timezone = $user_timezone,
-					user_dateformat = '" . str_replace("\'", "''", $user_dateformat) . "',
+					user_dateformat = '" . $db->escape($user_dateformat) . "',
 					user_active = $user_status,
 					user_rank = $user_rank" . $avatar_sql . ",
 					user_actkey = ''

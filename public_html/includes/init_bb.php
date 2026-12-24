@@ -133,8 +133,6 @@ function send_no_cache_headers()
 
 function bb_exit($output = '')
 {
-	global $app;
-
 	if ($output)
 	{
 		echo $output;
