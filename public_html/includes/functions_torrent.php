@@ -312,7 +312,7 @@ function tracker_register ($attach_id, $mode = '')
 	if( $board_config['bt_disable_dht'] )
 	{
 		$info['private'] = 1;
-		$info['tracker'] = isset($bb_cfg['torrent_sign']) ? $bb_cfg['torrent_sign'] : str_replace('internet.', '', $_SERVER['SERVER_NAME']);
+		$info['tracker'] = isset($bb_cfg['torrent_sign']) ? $bb_cfg['torrent_sign'] : $_SERVER['SERVER_NAME'];
 
 		$tor['info'] = $info;
 

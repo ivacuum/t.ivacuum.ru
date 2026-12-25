@@ -5,7 +5,7 @@ $acm_prefix = 't.ivacuum.ru';
 $bb_cfg = $page_cfg = array();
 
 // Increase number after changing js or css
-$bb_cfg['js_ver']  = 19;
+$bb_cfg['js_ver']  = 20;
 $bb_cfg['css_ver'] = 42;
 
 $bb_cfg['board_disabled_msg'] = 'форум временно отключен'; // show this msg if board has been disabled via ON/OFF trigger
@@ -194,14 +194,6 @@ $bb_cfg['server_name'] = $_ENV['SITE_DOMAIN'];//$_SERVER['SERVER_NAME'];  // The
 $bb_cfg['server_port'] = '80';//$_SERVER['SERVER_PORT'];  // The port your server is running on
 $bb_cfg['script_path'] = '/';                // The path where FORUM is located relative to the domain name
 $bb_cfg['sitename'] = 'torrent.ivacuum.ru';
-
-/*
-if (isset($s_provider) && $s_provider == 'internet')
-{
-	$bb_cfg['cookie_domain'] = 't.internet.ivacuum.ru';
-	$bb_cfg['server_name']   = 't.internet.ivacuum.ru';
-}
-*/
 
 // Server load
 $bb_cfg['max_srv_load']      = 0;                  // 0 - disable

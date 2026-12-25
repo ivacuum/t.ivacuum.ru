@@ -18,7 +18,7 @@
 </tr>
 <tr>
 	<td><b><!-- IF PICTURE_HREF --><a href="{PICTURE_HREF}" target="_blank">{L_PICTURE}</a><!-- ELSE -->{L_PICTURE}<!-- ENDIF --></b>:</td>
-	<td><input type="text" name="msg[picture]" size="80" /> <span class="med">URL</span> <a class="med" href="http://up.local.ivacuum.ru/" target="_blank"><b>Загрузить картинку</b></a></td>
+	<td><input type="text" name="msg[picture]" size="80" /> <span class="med">URL</span> <a class="med" href="{U_UPLOAD_IMAGE}" target="_blank"><b>Загрузить картинку</b></a></td>
 </tr>
 <tr>
 	<td><b><!-- IF COUNTRY_HREF --><a href="{COUNTRY_HREF}" target="_blank">{L_COUNTRY}</a><!-- ELSE -->{L_COUNTRY}<!-- ENDIF --></b>:</td>

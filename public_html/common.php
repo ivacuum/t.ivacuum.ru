@@ -17,7 +17,6 @@ define('TIMENOW', time());
 
 date_default_timezone_set('Europe/Moscow');
 
-$s_provider  = isset($_SERVER['HTTP_PROVIDER']) ? $_SERVER['HTTP_PROVIDER'] : 'internet';
 $static_path = 'https://ivacuum.org';
 
 // Get initial config

@@ -1,7 +1,7 @@
 <style type="text/css">
 #chart1, #chart2, #chart3, #chart4, #chart5 { margin-bottom: 2em; }
 </style>
-<script type="text/javascript" src="//ivacuum.org/js/highstock/1.0b/highstock.js"></script>
+<script type="text/javascript" src="https://ivacuum.org/js/highstock/1.0b/highstock.js"></script>
 <div style="margin: 0 1em 0 0;">
 
 <div class="tCenter" style="margin-bottom: 0.6em;">

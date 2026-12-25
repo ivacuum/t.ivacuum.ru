@@ -484,9 +484,9 @@ body { background: #E3E3E3; min-width: 10px; }
 <!-- ENDIF -->
 
 <h3>BitTorrent клиенты</h3>
-<span class="med"><img src="{STATIC_PATH}/i/_/windows.png" alt="" style="vertical-align: text-top;"> <a href="//dl.local.ivacuum.ru/150/">&micro;Torrent 3.0</a><br>
-<img src="{STATIC_PATH}/i/_/linux.png" alt="" style="vertical-align: text-top;"> <a href="//dl.local.ivacuum.ru/152/">ktorrent 4.1.2</a><br>
-<img src="{STATIC_PATH}/i/_/macosx.png" alt="" style="vertical-align: text-top;"> <a href="//dl.local.ivacuum.ru/151/">Transmission 2.41</a>
+<span class="med"><img src="{STATIC_PATH}/i/_/windows.png" alt="" style="vertical-align: text-top;"> <a href="https://vacuum.name/files/150/dl">&micro;Torrent 3.0</a><br>
+<img src="{STATIC_PATH}/i/_/linux.png" alt="" style="vertical-align: text-top;"> <a href="https://vacuum.name/files/152/dl">ktorrent 4.1.2</a><br>
+<img src="{STATIC_PATH}/i/_/macosx.png" alt="" style="vertical-align: text-top;"> <a href="https://vacuum.name/files/151/dl">Transmission 2.41</a>
 </span><br>
 
 		<?php if (!empty($bb_cfg['sidebar1_static_content_path'])) include $bb_cfg['sidebar1_static_content_path']; ?>

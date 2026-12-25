@@ -7,7 +7,6 @@ $template_name = basename(dirname(__FILE__));
 
 if( !$static_path )
 {
-	$s_provider  = isset($_SERVER['HTTP_PROVIDER']) ? $_SERVER['HTTP_PROVIDER'] : 'internet';
 	$static_path = 'https://ivacuum.org';
 }
 

@@ -14,11 +14,6 @@ if ($mode == 'register') {
     message_die(GENERAL_MESSAGE, 'Регистрация новых пользователей закрыта');
 }
 
-if( isset($_SERVER['HTTP_PROVIDER']) && $_SERVER['HTTP_PROVIDER'] != 'local' && $mode == 'register' )
-{
-	message_die(GENERAL_MESSAGE, 'Регистрация доступна только из локальной сети Билайн-Калуга.');
-}
-
 array_deep($_POST, 'trim');
 
 $unhtml_specialchars_match = array('#&gt;#', '#&lt;#', '#&quot;#', '#&amp;#');
@@ -955,7 +950,7 @@ else
 	// build the html select statement
 	$flag_start_image = 'blank.gif' ;
 	$selected = ( isset($user_flag) ) ? '' : HTML_SELECTED;
-	$flag_select = "<select name=\"user_flag\" onChange=\"document.images['user_flag'].src = '//ivacuum.org/i/flags/48/' + this.value;\" >";
+	$flag_select = "<select name=\"user_flag\" onChange=\"document.images['user_flag'].src = 'https://ivacuum.org/i/flags/48/' + this.value;\" >";
 	$flag_select .= "<option value=\"blank.gif\"$selected>" . $lang['Select_Country'] . "</option>";
 	for ($i = 0; $i < $num_flags; $i++)
 	{

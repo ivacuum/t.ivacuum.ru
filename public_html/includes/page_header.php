@@ -181,7 +181,7 @@ $template->assign_vars(array(
 	'U_SEND_PASSWORD'    => "profile.php?mode=sendpassword",
 	'U_TERMS'            => $bb_cfg['terms_and_conditions_url'],
 	'U_TRACKER'          => "tracker.php",
-	'U_UPLOAD_IMAGE'     => ( $static_path == '//0.ivacuum.org' ) ? '//up.local.ivacuum.ru/' : '//up.ivacuum.ru/',
+	'U_UPLOAD_IMAGE'     => 'https://vacuum.name/gallery/upload',
 
 	'DEVELOPER'          => in_array($_SERVER['REMOTE_ADDR'], ['192.168.1.1', '192.168.1.2']),
 	'SHOW_ADMIN_OPTIONS' => $is_admin,

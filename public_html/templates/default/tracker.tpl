@@ -608,7 +608,7 @@ function get_fs_link ()
 	var fs_val = $('#fs-main').val();
 
 	if (fs_val != null && $.inArray('-1', fs_val) == -1) {
-		window.prompt( 'Ссылка на выбранные разделы:', 'http://t.ivacuum.ru/tracker.php?f='+ fs_val.sort().join() );
+		window.prompt( 'Ссылка на выбранные разделы:', window.location.origin +'/tracker.php?f='+ fs_val.sort().join() );
 	}
 	else {
 		alert('Вы не выбрали разделы');

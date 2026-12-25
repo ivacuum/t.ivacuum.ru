@@ -40,8 +40,8 @@ $delimeter  = '=+:';
 //
 // Read a listing of uploaded smilies for use in the add or edit smliey code...
 //
-$smilies_path = '/srv/www/vhosts/static.ivacuum.ru/i/tracker/smilies';
-$smilies_web_path = 'http://ivacuum.org/i/tracker/smilies';
+$smilies_path = '/srv/www/vhosts/ivacuum.org/public/i/tracker/smilies';
+$smilies_web_path = 'https://ivacuum.org/i/tracker/smilies';
 /* $smilies_path = SITE_DIR . $board_config['smilies_path']; */
 
 $smiley_images = $smiley_paks = array();
