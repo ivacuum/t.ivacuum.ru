@@ -29,24 +29,6 @@ $user->session_start();
 
 $lastvisit = (IS_GUEST) ? TIMENOW : $userdata['user_lastvisit'];
 
-if( $forum_id == 191 )
-{
-	$sql = '
-		UPDATE
-			bb_forums
-		SET
-			forum_redirects = forum_redirects + 1
-		WHERE
-			forum_id = 191';
-	$db->sql_query($sql);
-
-	$template->assign_vars(array(
-		'META' => '<meta http-equiv="refresh" content="1;url=http://pron.ivacuum.ru" />')
-	);
-
-	bb_die('Переадресация на pron.ivacuum.ru...');
-}
-
 // Caching output
 $req_page = "forum_f{$forum_id}";
 $req_page .= ($start) ? "_start{$start}" : '';
