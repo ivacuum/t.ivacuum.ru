@@ -337,10 +337,10 @@ body { background: #E3E3E3; min-width: 10px; }
 		<td class="tCenter pad_2">
 			<!--<a class="btn btn-orange btn-active" href="{U_REGISTER}" id="register_link"><b>{L_REGISTER}</b></a> &nbsp;-->
 			<form action="{S_LOGIN_ACTION}" method="post">
-			<input type="text" name="login_username" size="12" tabindex="1" accesskey="l" placeholder="{L_USERNAME}">
-			<input type="password" name="login_password" size="12" tabindex="2" placeholder="{L_PASSWORD}">
-			<label title="{L_AUTO_LOGIN}"><input type="checkbox" name="autologin" value="1" tabindex="3"> {L_REMEMBER}</label>&nbsp;
-			<input class="btn btn-small" type="submit" name="login" value="{L_LOGIN}" tabindex="4">
+			<input type="text" name="login_username" size="12" accesskey="l" placeholder="{L_USERNAME}">
+			<input type="password" name="login_password" size="12" placeholder="{L_PASSWORD}">
+			<label title="{L_AUTO_LOGIN}"><input type="checkbox" name="autologin" value="1"> {L_REMEMBER}</label>&nbsp;
+			<input class="btn btn-small" type="submit" name="login" value="{L_LOGIN}">
 			</form>
 			&nbsp;&#0183;&nbsp;<a href="{U_SEND_PASSWORD}">{L_FORGOTTEN_PASSWORD}</a>
 		</td>
