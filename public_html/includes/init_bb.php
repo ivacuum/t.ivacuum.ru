@@ -233,11 +233,6 @@ switch( $bb_cfg['datastore_type'] )
 		$datastore = new datastore_redis($bb_cfg['redis']);
 
 	break;
-	case 'apc':
-
-		$datastore = new datastore_apc($bb_cfg['apc_prefix']);
-
-	break;
 	case 'filecache':
 
 		$datastore = new datastore_file(SITE_DIR . 'cache/filecache/datastore/');
@@ -274,35 +269,4 @@ $dl_status_css = array(
 if( $bb_cfg['board_disable'] && !defined('IN_ADMIN') && !defined('IN_LOGIN') )
 {
 	message_die(GENERAL_MESSAGE, 'Board_disable', 'Information');
-}
-
-/**
-* Загрузка констант
-*/
-function load_constants($prefix)
-{
-	if (!function_exists('apc_fetch'))
-	{
-		return false;
-	}
-
-	return apc_load_constants("{$prefix}_constants");
-}
-
-/**
-* Установка констант
-*/
-function set_constants($prefix, $constants)
-{
-	if (!function_exists('apc_fetch'))
-	{
-		foreach ($constants as $key => $value)
-		{
-			define($key, $value);
-		}
-
-		return;
-	}
-
-	apc_define_constants("{$prefix}_constants", $constants);
 }

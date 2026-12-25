@@ -26,9 +26,6 @@ $pconnect = false;
 $table_prefix  = 'bb_';
 $buffer_prefix = 'buf_';
 
-$apc_installed = function_exists('apc_fetch');
-$bb_cfg['apc_prefix'] = 't.ivacuum.ru';
-
 $bb_cfg['memcached'] = array(
 	'host'         => $_ENV['MEMCACHED_HOST'],
 	'port'         => $_ENV['MEMCACHED_PORT'],
@@ -56,7 +53,7 @@ $bb_cfg['sphinx'] = array(
 );
 
 // Tracker Cache
-$bb_cfg['tr_cache_type'] = $_ENV['CACHE_FOR_TRACKER']; // Available cache types: none, APC, memcached, sqlite
+$bb_cfg['tr_cache_type'] = $_ENV['CACHE_FOR_TRACKER']; // Available cache types: none, memcached, sqlite
 
 // Forum Cache
 $bb_cfg['bb_cache_type'] = $_ENV['CACHE_FOR_FORUM']; // Available cache types: none, memcached, redis
@@ -65,7 +62,7 @@ $bb_cfg['bb_cache_type'] = $_ENV['CACHE_FOR_FORUM']; // Available cache types: n
 $bb_cfg['session_cache_type'] = $_ENV['CACHE_FOR_SESSION']; // Available cache types: none, sqlite, filecache
 
 // Datastore
-$bb_cfg['datastore_type'] = $_ENV['CACHE_FOR_DATASTORE']; // Available cache types: mysql, sqlite, APC, filecache
+$bb_cfg['datastore_type'] = $_ENV['CACHE_FOR_DATASTORE']; // Available cache types: mysql, sqlite, filecache
 
 $bb_cfg['passkey_key'] = 'uk'; // Passkey key name in GET request
 
