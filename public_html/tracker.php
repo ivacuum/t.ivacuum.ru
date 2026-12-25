@@ -21,7 +21,7 @@ $forum_select_size   = (UA_OPERA) ? 18 : 21;   // forum select box max rows
 $max_forum_name_len  = 60;                     // inside forum select box
 $title_match_max_len = 60;
 $poster_name_max_len = 25;
-$tor_colspan         = 13;                     // torrents table colspan with all columns
+$tor_colspan         = 12;                     // torrents table colspan with all columns
 $per_page            = $bb_cfg['topics_per_page'];
 $tracker_url         = basename(__FILE__);
 

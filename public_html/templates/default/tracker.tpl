@@ -367,7 +367,6 @@ div.t-tags span:hover {
 	<th class="{sorter: 'text'}" width="25%"><b class="tbs-text">Форум</b></th>
 	<th class="{sorter: 'text'}" width="75%"><b class="tbs-text">Тема</b></th>
 	<th class="{sorter: 'text'}"><b class="tbs-text">Автор</b></th>
-	<th class="{sorter: false}">DL</th>
 	<th class="{sorter: 'digit'}"><b class="tbs-text">Размер</b></th>
 	<th class="seed-leech {sorter: 'digit'}" title="{L_SEEDERS}"><b class="tbs-text">S</b></th>
 	<th class="seed-leech {sorter: 'digit'}" title="{L_LEECHERS}"><b class="tbs-text">L</b></th>
@@ -402,7 +401,6 @@ div.t-tags span:hover {
 	<!-- IF SHOW_AUTHOR -->
 	<td class="row1"><a class="med" href="{TR_POSTER_URL}{tor.POSTER_ID}">{tor.USERNAME}</a></td>
 	<!-- ENDIF -->
-	<td class="row4 med nowrap"><!-- IF tor.TOR_FROZEN -->&mdash;<!-- ELSE -->&nbsp;<a class="med dLink" href="{DOWNLOAD_URL}{tor.ATTACH_ID}"><img src="{STATIC_PATH}/i/_/drive_download.png" alt="" />&nbsp;</a><!-- ENDIF --></td>
 	<td class="row4 small nowrap tor-size"><u>{tor.TOR_SIZE_RAW}</u>{tor.TOR_SIZE}</td>
 	<td class="row4 seedmed" title="{L_SEEDERS}"><b>{tor.SEEDS}</b></td>
 	<td class="row4 leechmed" title="{L_LEECHERS}"><b>{tor.LEECHS}</b></td>

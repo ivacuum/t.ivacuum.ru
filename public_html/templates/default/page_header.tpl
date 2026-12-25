@@ -11,7 +11,6 @@
 <script src="{STATIC_PATH}/i/bootstrap/2.3.1/js/bootstrap.min.js"></script>
 <!-- ENDIF -->
 <link rel="stylesheet" href="{STATIC_PATH}/i/t/css/style.css?v={$bb_cfg['css_ver']}">
-<script>var S_LOCAL = <!-- IF STATIC_PATH eq '//0.ivacuum.org' -->true<!-- ELSE -->false<!-- ENDIF -->;</script>
 <script src="{STATIC_PATH}/js/jquery/1.8.2/jquery.pack.js?v={$bb_cfg['js_ver']}"></script>
 <!-- IF INCLUDE_BBCODE_JS -->
 <script src="{STATIC_PATH}/js/hs.min.js"></script>
@@ -45,16 +44,9 @@ function initPostBBCode(context) {
 function initPostImages(context) {
   if( hidePostImg ) return;
   var $in_spoilers = $('div.sp-body var.postImg', context);
-  if( !S_LOCAL ) {
-    $('img.smile').each(function() { $(this).attr('src', $(this).attr('src').replace('static.local.ivacuum.ru', 'ivacuum.org').replace('0.ivacuum.org', 'ivacuum.org')); });
-  }
 
   $('var.postImg', context).not($in_spoilers).each(function() {
     var $v = $(this);
-
-		if (S_LOCAL) {
-			$v.attr('title', $v.attr('title').replace('//img.ivacuum.ru', '//img.local.ivacuum.ru').replace('//static.ivacuum.ru', '//0.ivacuum.org').replace('//ivacuum.org', '//0.ivacuum.org'));
-		}
 
     var src = $v.attr('title');
     var $img = $('<img src="' + src + '" class="' + $v.attr('className') + '" alt="pic">');
@@ -129,28 +121,6 @@ function initExternalLinks(context) {
 
 $(document).ready(function() {
   $('div.post_body, div.signature').each(function() { initPostBBCode( $(this) ) });
-
-  if (S_LOCAL) {
-	  $("img[src^='http://static.ivacuum.ru/'], img[src^='//static.ivacuum.ru/']").each(function() {
-		  $(this).attr('src', $(this).attr('src').replace('//static.ivacuum.ru', '//0.ivacuum.org'));
-	  });
-
-	  $("img[src^='http://ivacuum.org/'], img[src^='//ivacuum.org/']").each(function() {
-		  $(this).attr('src', $(this).attr('src').replace('//ivacuum.org', '//0.ivacuum.org'));
-	  });
-
-	  $("a[href^='http://t.internet.ivacuum.ru']").each(function() {
-		  $(this).attr('href', $(this).attr('href').replace('http://t.internet.ivacuum.ru', 'http://t.ivacuum.ru'));
-	  })
-  } else {
-	  $("img[src*='//0.ivacuum.org'], img[src^='http://t.ivacuum.ru']").each(function() {
-		  $(this).attr('src', $(this).attr('src').replace('//0.ivacuum.org', '//ivacuum.org').replace('http://t.ivacuum.ru', 'http://t.internet.ivacuum.ru'));
-	  });
-
-	  $("a[href^='http://t.ivacuum.ru']").each(function() {
-		  $(this).attr('href', $(this).attr('href').replace('http://t.ivacuum.ru', 'http://t.internet.ivacuum.ru'));
-	  })
-  }
 });
 </script>
 <!-- ENDIF / INCLUDE_BBCODE_JS -->
@@ -477,7 +447,7 @@ body { background: #E3E3E3; min-width: 10px; }
 <!-- IF LAST_ADDED_ON -->
 <h3>Новые раздачи</h3>
 <!-- BEGIN t_last_added -->
-<span class="med"><img src="{STATIC_PATH}/i/_/{t_last_added.IMAGE}.png" alt="" style="vertical-align: text-top;"> <a href="viewtopic.php?t={t_last_added.TOPIC_ID}" class="med" title="{t_last_added.TITLE}">{t_last_added.SHORT_TITLE}</a><br><img src="{STATIC_PATH}/i/_/folder_open.png" alt="" style="vertical-align: text-top;"> <a href="viewforum.php?f={t_last_added.FORUM_ID}">{t_last_added.FORUM}</a><br><img src="{STATIC_PATH}/i/_/card_address.png" alt="Автор" title="Автор" style="vertical-align: text-top;"> <a href="profile.php?mode=viewprofile&u={t_last_added.POSTER_ID}">{t_last_added.POSTER}</a><br><img src="{STATIC_PATH}/i/_/clock_select.png" alt="Релиз" title="Релиз" style="vertical-align: text-top;"> {t_last_added.TIME} назад<br><img src="{STATIC_PATH}/i/tracker/icon_up.gif" alt="Сиды" title="Сиды" style="vertical-align: text-top;"> {t_last_added.SEEDERS} &nbsp;<img src="{STATIC_PATH}/i/tracker/icon_down.gif" alt="Личи" title="Личи" style="vertical-align: text-top;"> {t_last_added.LEECHERS}<!-- IF t_last_added.SPEED gt 0 --> &nbsp;({t_last_added.SPEED})<!-- ENDIF --><!-- IF LOGGED_IN --> &nbsp;<a href="{t_last_added.U_DOWNLOAD}"><img src="{STATIC_PATH}/i/_/drive_download.png" alt="" style="vertical-align: text-top;"></a><!-- ENDIF --></span>
+<span class="med"><img src="{STATIC_PATH}/i/_/{t_last_added.IMAGE}.png" alt="" style="vertical-align: text-top;"> <a href="viewtopic.php?t={t_last_added.TOPIC_ID}" class="med" title="{t_last_added.TITLE}">{t_last_added.SHORT_TITLE}</a><br><img src="{STATIC_PATH}/i/_/folder_open.png" alt="" style="vertical-align: text-top;"> <a href="viewforum.php?f={t_last_added.FORUM_ID}">{t_last_added.FORUM}</a><br><img src="{STATIC_PATH}/i/_/card_address.png" alt="Автор" title="Автор" style="vertical-align: text-top;"> <a href="profile.php?mode=viewprofile&u={t_last_added.POSTER_ID}">{t_last_added.POSTER}</a><br><img src="{STATIC_PATH}/i/_/clock_select.png" alt="Релиз" title="Релиз" style="vertical-align: text-top;"> {t_last_added.TIME} назад<br><img src="{STATIC_PATH}/i/tracker/icon_up.gif" alt="Сиды" title="Сиды" style="vertical-align: text-top;"> {t_last_added.SEEDERS} &nbsp;<img src="{STATIC_PATH}/i/tracker/icon_down.gif" alt="Личи" title="Личи" style="vertical-align: text-top;"> {t_last_added.LEECHERS}<!-- IF t_last_added.SPEED gt 0 --> &nbsp;({t_last_added.SPEED})<!-- ENDIF --></span>
 <!-- IF t_last_added.S_ROW_COUNT ne ( t_last_added.S_NUM_ROWS - 1 ) --><hr class="dashed" style="width: 99%;"><!-- ENDIF -->
 <!-- END t_last_added -->
 <!-- ENDIF -->

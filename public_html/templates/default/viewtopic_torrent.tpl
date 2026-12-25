@@ -52,7 +52,7 @@
 <div class="spacer_6"></div>
 
 <div class="tCenter">
-	<button class="btn-left btn-positive btn-icons" id="dl_set_will"><img src="{STATIC_PATH}/i/_/plus.png" alt="" />Добавить в &laquo;Будущие закачки&raquo;</button><a class="btn btn-middle btn-orange btn-primary btn-icons" href="/download.php?id={TOR_ATTACH_ID}"><img src="{STATIC_PATH}/i/_/drive_download.png" alt="" />Скачать торрент</a><button class="btn-middle btn-icons" id="thumb_up"><img src="{STATIC_PATH}/i/_/thumb_up.png" alt="" />Сказать &laquo;Спасибо&raquo;</button><button class="btn-right btn-negative btn-icons" id="dl_set_delete"><img src="{STATIC_PATH}/i/_/cross_script.png" alt="" />Удалить из списка закачек</button>
+	<button class="btn-left btn-positive btn-icons" id="dl_set_will"><img src="{STATIC_PATH}/i/_/plus.png" alt="" />Добавить в &laquo;Будущие закачки&raquo;</button><button class="btn-middle btn-icons" id="thumb_up"><img src="{STATIC_PATH}/i/_/thumb_up.png" alt="" />Сказать &laquo;Спасибо&raquo;</button><button class="btn-right btn-negative btn-icons" id="dl_set_delete"><img src="{STATIC_PATH}/i/_/cross_script.png" alt="" />Удалить из списка закачек</button>
 	<div id="dl_set_info" style="display: none; margin: 0.6em 0 0.3em;"></div>
 </div>
 

@@ -85,7 +85,6 @@ $ratio_warning_url_help = $bb_cfg['bt_ratio_warning_url_help'];
 
 
 
-$download_link = append_sid("download.php?id=$attach_id");
 $description   = ($comment) ? $comment : preg_replace("#.torrent$#i", '', $display_name);
 
 if ($tor_auth_reg || $tor_auth_del)
@@ -130,7 +129,6 @@ if (!$tor_reged)
 		'ATTACH_ID'       => $attach_id,
 
 		'S_UPLOAD_IMAGE'  => $upload_image,
-		'U_DOWNLOAD_LINK' => $download_link,
 		'FILESIZE'        => $tor_file_size,
 
 		'DOWNLOAD_COUNT'  => sprintf($lang['Download_number'], $download_count),
@@ -238,7 +236,6 @@ if ($tor_reged && $tor_info)
 			//end torrent status mod
 
 			'S_UPLOAD_IMAGE'  => $upload_image,
-			'U_DOWNLOAD_LINK' => $download_link,
 			'DL_LINK_CLASS'   => (isset($bt_userdata['user_status'])) ? $dl_link_css[$bt_userdata['user_status']] : 'genmed',
 			'DL_TITLE_CLASS'  => (isset($bt_userdata['user_status'])) ? $dl_status_css[$bt_userdata['user_status']] : 'gen',
 			'FILESIZE'        => $tor_file_size,
@@ -636,8 +633,6 @@ if ($tor_reged && $tor_info)
 			));
 		}
 	}
-
-	$template->assign_block_vars('tor_title', array('U_DOWNLOAD_LINK' => $download_link));
 
 	if ($peers_cnt > $max_peers_before_overflow && $s_mode == 'full')
 	{

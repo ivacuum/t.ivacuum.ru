@@ -181,7 +181,6 @@ define('PAGE_HEADER', SITE_DIR . 'includes/page_header.php');
 define('PAGE_FOOTER', SITE_DIR . 'includes/page_footer.php');
 
 define('CAT_URL',      '/?c=');
-define('DOWNLOAD_URL', '/download.php?'  . 'id=');
 define('FORUM_URL',    '/viewforum.php?' . 'f=');
 define('GROUP_URL',    '/groupcp.php?'   . 'g=');
 define('LOGIN_URL',    '/login.php?'     . 'redirect=');

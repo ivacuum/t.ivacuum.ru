@@ -60,23 +60,6 @@ function send_file_to_browser($attachment, $upload_dir)
 		$attachment['mimetype'] = ( strpos(strtolower($user_agent), 'msie') !== false || strpos(strtolower($user_agent), 'opera') !== false ) ? 'application/octetstream' : 'application/octet-stream';
 	}
 
-	//bt
-	global $userdata;
-
-	if (!(isset($_GET['original']) && !IS_USER))
-	{
-		/*
-		if (isset($_SERVER['HTTP_PROVIDER']) && $_SERVER['HTTP_PROVIDER'] != 'local')
-		{
-			message_die(GENERAL_MESSAGE, 'Скачивание торрентов доступно только из локальной сети Билайн-Калуга. Для этого надо заходить на трекер по адресу <a href="http://t.ivacuum.ru/"><b>t.ivacuum.ru</b></a>');
-		}
-		*/
-		
-		require_once SITE_DIR . 'includes/functions_torrent.php';
-		send_torrent_with_passkey($filename);
-	}
-	//bt end
-
 	// Now the tricky part... let's dance
 //	@ob_end_clean();
 //	@ini_set('zlib.output_compression', 'Off');
@@ -182,6 +165,11 @@ if (!($attachment = $db->sql_fetchrow($result)))
 $attachment['physical_filename'] = basename($attachment['physical_filename']);
 
 $db->sql_freeresult($result);
+
+if ($attachment['extension'] === TORRENT_EXT)
+{
+	message_die(GENERAL_MESSAGE, 'Форум работает в режиме архива, скачивание торрентов отключено');
+}
 
 // get forum_id for attachment authorization or private message authorization
 $authorised = false;

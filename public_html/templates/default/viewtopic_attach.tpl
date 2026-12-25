@@ -227,13 +227,9 @@
 		<td width="70%">{postrow.attach.tor_reged.TRACKER_LINK} &nbsp;[ <span title="{postrow.attach.tor_reged.REGED_DELTA}">{postrow.attach.tor_reged.REGED_TIME}</span> ]</td>
 		<td width="15%" rowspan="5" class="tCenter pad_6">
 			<!-- IF postrow.attach.tor_reged.TOR_FROZEN -->
-			<p class="pad_4">{L_DOWNLOAD}</p>
-			<p class="pad_4">{postrow.attach.tor_reged.FILESIZE}</p>
+			&nbsp;
 			<!-- ELSE -->
-			<p><a href="{postrow.attach.tor_reged.U_DOWNLOAD_LINK}"><img src="{STATIC_PATH}/i/tracker/dl_tor_icon.gif" alt="{L_DOWNLOAD}" title="{L_DOWNLOAD}" /></a></p>
-			<p><a href="{postrow.attach.tor_reged.U_DOWNLOAD_LINK}" class="gen"><b>{L_DOWNLOAD}</b></a></p>
-			<p>{postrow.attach.tor_reged.FILESIZE}</p>
-			<p style="padding-top: 6px;"><button class="btn-icons" id="tor-filelist-btn"><img src="{STATIC_PATH}/i/_/document_tree.png" alt="" />Список файлов</button></p>
+			<p><button class="btn-icons" id="tor-filelist-btn"><img src="{STATIC_PATH}/i/_/document_tree.png" alt="" />Список файлов</button></p>
 			<!-- ENDIF -->
 		</td>
 	</tr>

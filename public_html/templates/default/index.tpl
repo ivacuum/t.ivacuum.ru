@@ -77,9 +77,6 @@
 				<!-- ENDIF -->
 			</td>
 			<td align="center" class="f_last_post row2">
-				<!-- IF c.f.REDIRECTS gt 0 -->
-				<p class="f_stat_inline">Переходов: {c.f.REDIRECTS}</p>
-				<!-- ELSE -->
 				<!-- IF c.f.POSTS -->
 				<!-- BEGIN last -->
 				<h6 class="last_topic"><a href="{TOPIC_URL}{c.f.last.LAST_TOPIC_ID}{NEWEST_URL}" title="{c.f.last.LAST_TOPIC_TIP}">{c.f.last.LAST_TOPIC_TITLE}</a></h6>
@@ -88,7 +85,6 @@
 				<p class="f_stat_inline"><em>Тем:</em> {c.f.TOPICS} <em>Сообщ.:</em> {c.f.POSTS}</p>
 				<!-- ELSE / start of !c.f.POSTS -->
 				<p class="f_stat_inline">{L_NO_POSTS}</p>
-				<!-- ENDIF -->
 				<!-- ENDIF -->
 			</td>
 		</tr>

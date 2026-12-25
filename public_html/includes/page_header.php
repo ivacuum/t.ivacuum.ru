@@ -191,7 +191,6 @@ $template->assign_vars(array(
 
 	// Common urls
 	'CAT_URL'            => CAT_URL,
-	'DOWNLOAD_URL'       => DOWNLOAD_URL,
 	'FORUM_URL'          => FORUM_URL,
 	'GROUP_URL'          => GROUP_URL,
 	'NEWEST_URL'         => '&amp;view=newest#newest',

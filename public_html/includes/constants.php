@@ -123,7 +123,6 @@ if (false === load_constants($bb_cfg['apc_prefix'])) {
 		'LOGIN_KEY_LENGTH' => 12,
 
 		'CAT_URL'      => '/?c=',
-		'DOWNLOAD_URL' => '/download.php?id=',
 		'FORUM_URL'    => '/viewforum.php?f=',
 		'GROUP_URL'    => '/groupcp.php?g=',
 		'LOGIN_URL'    => '/login.php?redirect=',

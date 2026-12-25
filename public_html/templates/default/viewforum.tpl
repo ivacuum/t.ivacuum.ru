@@ -267,9 +267,9 @@
 
 	<td class="tCenter nowrap" style="padding: 2px 4px;">
 	<!-- BEGIN tor -->
-		<div title="{L_DL_TORRENT}">
+		<div>
 			<div><span class="seedmed" title="Seeders"><b>{t.tor.SEEDERS}</b></span><span class="med"> | </span><span class="leechmed" title="Leechers"><b>{t.tor.LEECHERS}</b></span></div>
-			<div style="padding-top: 2px" class="small"><!-- IF t.TOR_FROZEN -->{t.tor.TOR_SIZE}<!-- ELSE --><a href="{DOWNLOAD_URL}{t.tor.ATTACH_ID}" class="genmed" style="text-decoration: none;">{t.tor.TOR_SIZE}</a><!-- ENDIF --></div>
+			<div style="padding-top: 2px" class="small">{t.tor.TOR_SIZE}</div>
 		</div>
 	<!-- END tor -->
 	</td>

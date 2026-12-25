@@ -81,7 +81,7 @@ $join_t_type = ($only_new == ONLY_NEW_TOPICS) ? 'INNER JOIN' : 'LEFT JOIN';
 
 $sql = "
 	SELECT
-		f.cat_id, f.forum_id, f.forum_status, f.forum_parent, f.show_on_index, f.forum_redirects,
+		f.cat_id, f.forum_id, f.forum_status, f.forum_parent, f.show_on_index,
 		p.post_id AS last_post_id, p.post_time AS last_post_time,
 		t.topic_id AS last_topic_id, t.topic_title AS last_topic_title,
 		u.user_id AS last_post_user_id,
@@ -186,7 +186,6 @@ if( $bb_cfg['t_last_added_num'] )
 		SELECT
 			tr.topic_id,
 			tr.forum_id,
-			tr.attach_id,
 			tr.reg_time,
 			tr.seeders,
 			tr.leechers,
@@ -226,8 +225,6 @@ if( $bb_cfg['t_last_added_num'] )
 			'FORUM_ID'    => $row['forum_id'],
 			'POSTER'      => $row['username'],
 			'POSTER_ID'   => $row['user_id'],
-
-			'U_DOWNLOAD' => append_sid('download.php?id=' . $row['attach_id']),
 		]);
 	}
 
@@ -279,7 +276,6 @@ foreach ($cat_forums as $cid => $c)
 			'POSTS'      => commify($f['forum_posts']),
 			'TOPICS'     => commify($f['forum_topics']),
 			'LAST_SF_ID' => isset($f['last_sf_id']) ? $f['last_sf_id'] : null,
-			'REDIRECTS'  => isset($f['forum_redirects']) ? num_format($f['forum_redirects']) : 0,
 
 			'MODERATORS'  => isset($moderators[$fid]) ? join(', ', $moderators[$fid]) : '',
 			'FORUM_FOLDER_ALT' => ($new) ? 'new' : 'old',

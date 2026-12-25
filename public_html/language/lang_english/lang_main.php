@@ -1135,8 +1135,6 @@ $lang['Bt_Unreg_from_tracker'] = 'Remove from tracker';
 $lang['Bt_Deleted'] = 'Torrent removed from tracker';
 $lang['Bt_Registered'] = 'Torrent registered on tracker<br /><br />Now you need to <a href="%s"><b>download your torrent</b></a> and run it using your BitTorrent client choosing the folder with the original files you\'re sharing as the download path';
 $lang['Invalid_ann_url'] = 'Invalid Announce URL [%s]<br /><br />must be <b>%s</b>';
-$lang['Passkey_err_tor_not_reg'] = 'Could not add passkey<br /><br />Torrent not registered on tracker';
-$lang['Passkey_err_empty'] = 'Could not add passkey (passkey is empty)<br /><br />Go to <a href="%s" target="_blank"><b>your forum profile</b></a> and generate it';
 $lang['Bt_Gen_Passkey'] = 'Passkey';
 $lang['Bt_Gen_Passkey_Url'] = 'Generate or change Passkey';
 $lang['Bt_Gen_Passkey_Explain'] = 'Generate your personal id for torrent tracker';
